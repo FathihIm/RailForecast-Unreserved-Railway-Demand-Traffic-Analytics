@@ -1,4 +1,4 @@
-# IMPORTANT NOTES : THIS IS STILL UNDER CONSTRUCTION AND WILL BE UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED
+# IMPORTANT NOTES : THIS IS STILL UNDER CONSTRUCTION AND WILL BE CONTIUSLY UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED AND FIX OTHER THINGS IN THE PROGRAM
 # 🚆 RailForecast
 
 <div align="center">
@@ -524,7 +524,6 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 ├── STATUS_V4_WIP.txt                    # RailForecast v4 progress notes
 ├── app.py                               # ToQger-themed Streamlit analytics dashboard
 ├── train.py                             # Preprocessing, training, calibration & export script
-├── RailForecast_UAP_Training.ipynb      # Colab / Jupyter training notebook
 ├── pyproject.toml                       # PDM project & dependency configuration
 └── LICENSE                              # Apache License 2.0
 ```
