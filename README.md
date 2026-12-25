@@ -452,7 +452,7 @@ Open the local URL printed in the terminal (default: `http://localhost:8501`).
 
 ![Live Demo TBA](https://img.shields.io/badge/Live%20Demo-TBA%20%28To%20Be%20Added%29-lightgrey?logo=streamlit&logoColor=white)
 
-**Public demo:** TBA (To Be Added) — Streamlit Community Cloud deployment is currently pending.
+**Public demo:** TBA (To Be Added).
 
 Once deployed, this section will provide direct access to the web app to test demand forecasts, compare models, and explore route traffic patterns without installing Python locally.
 
