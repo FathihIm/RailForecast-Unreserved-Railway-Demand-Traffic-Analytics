@@ -752,9 +752,15 @@ def infer_family_and_scenario(stem: str) -> Tuple[str, str]:
 def safe_load_pickle(path: Path) -> Any:
     try:
         return joblib.load(path)
-    except Exception:
-        with open(path, "rb") as f:
-            return pickle.load(f)
+    except Exception as e_joblib:
+        try:
+            with open(path, "rb") as f:
+                return pickle.load(f)
+        except Exception as e_pickle:
+            raise RuntimeError(
+                f"joblib gagal: {type(e_joblib).__name__}: {e_joblib} "
+                f"| pickle gagal: {type(e_pickle).__name__}: {e_pickle}"
+            ) from e_joblib
 
 
 @st.cache_data(show_spinner=False)
