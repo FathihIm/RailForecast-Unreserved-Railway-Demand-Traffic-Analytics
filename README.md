@@ -477,9 +477,14 @@ Once deployed, this section will provide direct access to the web app to test de
 ```text
 RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 │
-├── .streamlit/                          # Streamlit theme and app configuration
+├── .streamlit/
+│   └── config.toml                      # Streamlit theme and app configuration
 │
 ├── assets/
+│   ├── v5/
+│   │   ├── v5_best_cm.png               # Confusion matrix of the best v5 model
+│   │   ├── v5_medium_focus.png          # Evaluation plot focusing on Medium class (v5)
+│   │   └── v5_model_comparison.png      # Model performance comparison chart (v5)
 │   ├── best_model_cm.png                # Confusion matrix of the selected best model
 │   ├── fnn_training_curves.png          # Training curves for FNN baseline models
 │   ├── model_comparison.png             # Performance comparison across all 12 models
@@ -497,35 +502,57 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 │   └── eda_ticket_pay.csv               # EDA summary by ticket/payment type
 │
 ├── models/
+│   ├── v5/
+│   │   ├── encoder_v5.keras             # Denoising Autoencoder encoder (v5)
+│   │   ├── fnn_ordinal_71.keras         # Ordinal FNN model with 71 features (v5)
+│   │   ├── fnn_ordinal_v5.keras         # Ordinal FNN model (v5)
+│   │   ├── fnn_tl_ordinal_v5.keras      # Ordinal Transfer Learning FNN (v5)
+│   │   ├── hgb_clf_v5.pkl               # HistGradientBoosting classifier (v5)
+│   │   ├── hgb_clf_v5_bal.pkl           # Balanced HistGradientBoosting classifier (v5)
+│   │   ├── hgbr_ordinal_71_poisson.pkl  # Ordinal HGB Regressor, 71 feats, Poisson (v5)
+│   │   ├── hgbr_ordinal_71_sq.pkl       # Ordinal HGB Regressor, 71 feats, Squared Error (v5)
+│   │   ├── hgbr_ordinal_v5_abs.pkl      # Ordinal HGB Regressor, Absolute Error (v5)
+│   │   ├── hgbr_ordinal_v5_poisson.pkl  # Ordinal HGB Regressor, Poisson (v5)
+│   │   ├── hgbr_ordinal_v5_sq.pkl       # Ordinal HGB Regressor, Squared Error (v5)
+│   │   ├── meta_v5.json                 # Feature schema and pipeline metadata (v5)
+│   │   ├── rf_clf_v5.pkl                # Random Forest classifier (v5)
+│   │   ├── scaler_v5.pkl                # Fitted feature scaler (v5)
+│   │   ├── v5_best_model_info.json      # Metadata of the selected best model (v5)
+│   │   └── v5_results.json              # Evaluation metrics across v5 models
 │   ├── best_model_info.json             # Metadata of the selected best model
-│   ├── meta.json                        # Feature schema, thresholds, and pipeline metadata
-│   ├── model_results.json               # Consolidated evaluation metrics across 12 runs
-│   ├── fnn_histories.json               # Per-epoch training history for FNN models
-│   ├── tl_histories.json                # Per-epoch training history for FNN-TL models
-│   ├── scaler.pkl                       # Fitted feature scaler (train-only)
 │   ├── encoder_Baseline.keras           # Denoising Autoencoder encoder (Baseline)
 │   ├── encoder_SMOTE.keras              # Denoising Autoencoder encoder (SMOTE)
 │   ├── encoder_SMOTE_Jitter.keras       # Denoising Autoencoder encoder (SMOTE + Jitter)
 │   ├── fnn_Baseline.keras               # Feedforward NN (Baseline)
 │   ├── fnn_SMOTE.keras                  # Feedforward NN (SMOTE)
 │   ├── fnn_SMOTE_Jitter.keras           # Feedforward NN (SMOTE + Jitter)
+│   ├── fnn_histories.json               # Per-epoch training history for FNN models
 │   ├── fnn_tl_Baseline.keras            # Transfer Learning FNN (Baseline)
 │   ├── fnn_tl_SMOTE.keras               # Transfer Learning FNN (SMOTE)
 │   ├── fnn_tl_SMOTE_Jitter.keras        # Transfer Learning FNN (SMOTE + Jitter)
 │   ├── hgb_Baseline.pkl                 # HistGradientBoosting (Baseline)
 │   ├── hgb_SMOTE.pkl                    # HistGradientBoosting (SMOTE)
 │   ├── hgb_SMOTE_Jitter.pkl             # HistGradientBoosting (SMOTE + Jitter)
+│   ├── meta.json                        # Feature schema, thresholds, and pipeline metadata
+│   ├── model_results.json               # Consolidated evaluation metrics across 12 runs
 │   ├── rf_Baseline.pkl                  # Random Forest (Baseline)
 │   ├── rf_SMOTE.pkl                     # Random Forest (SMOTE)
-│   └── rf_SMOTE_Jitter.pkl              # Random Forest (SMOTE + Jitter)
+│   ├── rf_SMOTE_Jitter.pkl              # Random Forest (SMOTE + Jitter)
+│   ├── scaler.pkl                       # Fitted feature scaler (train-only)
+│   └── tl_histories.json                # Per-epoch training history for FNN-TL models
 │
 ├── .gitignore                           # Excludes raw datasets and local environment files
 ├── README.md                            # Project documentation
 ├── STATUS_V4_WIP.txt                    # RailForecast v4 progress notes
 ├── app.py                               # ToQger-themed Streamlit analytics dashboard
-├── train.py                             # Preprocessing, training, calibration & export script
+├── check_artifacts.py                   # Script to verify model and data artifacts
+├── pdm.lock                             # PDM dependency lock file
 ├── pyproject.toml                       # PDM project & dependency configuration
-└── LICENSE                              # Apache License 2.0
+├── rebuild_sklearn.py                   # Helper script to rebuild scikit-learn artifacts
+├── requirements.txt                     # Pip-compatible dependency list
+├── train.py                             # Preprocessing, training, calibration & export script
+├── train_v4_reference.py                # Reference training script for v4
+└── train_v5.py                          # Training script for v5 models
 ```
 
 ---
