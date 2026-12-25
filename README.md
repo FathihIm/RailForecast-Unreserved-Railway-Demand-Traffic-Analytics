@@ -1,6 +1,8 @@
+# IMPORTANT NOTES : THIS IS STILL UNDERCONSTRUCTION AND WILL BE UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED
 # 🚆 RailForecast
 ### Unreserved Railway Demand & Traffic Analytics with Transfer Learning and Interactive Dashboard
 
+![Live Demo TBA](https://img.shields.io/badge/Live%20Demo-TBA%20%28To%20Be%20Added%29-lightgrey?logo=streamlit&logoColor=white)
 [![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white)](https://keras.io/)
@@ -36,7 +38,7 @@
 - [Key Features](#-key-features)
 - [Installation](#-installation)
 - [Usage](#-usage)
-- [Demo](#-demo)
+- [Live Demo](#-live-demo)
 - [Project Structure](#-project-structure)
 - [Technologies Used](#-technologies-used)
 - [Future Improvements](#-future-improvements)
@@ -123,6 +125,10 @@ To keep evaluation realistic and prevent target leakage:
 - **Train-only tertile thresholds** define `Low`, `Medium`, and `High` strictly from training distribution statistics.
 - **Train-only historical route profiles** are computed exclusively from the training partition before being mapped to validation and test sets.
 - **Training-only augmentation** (**SMOTE + Jitter 2x**) addresses class imbalance and boosts representation without touching validation or test data.
+
+### 🗺️ Route Sparsity & Demand Share
+
+![Route Sparsity and Share](assets/route_sparsity_and_share.png)
 
 ---
 
@@ -248,6 +254,8 @@ Evaluated on the held-out test split of **26,864 rows**:
 
 ### 📈 Visualization of Selected Model Progression
 
+![Model Performance Comparison](assets/model_comparison.png)
+
 ```text
 Test Accuracy (%)
 FNN-TL v4  ███████████████████████████████████▋   35.66%
@@ -274,6 +282,24 @@ All 12 trained models across the four architectures are logged in local evaluati
 
 </details>
 
+### 💻 Training Curves
+
+<details open>
+<summary><strong>FNN Training Curves</strong></summary>
+
+![FNN Training Curves](assets/fnn_training_curves.png)
+
+</details>
+
+<details open>
+<summary><strong>FNN-TL Training Curves</strong></summary>
+
+![FNN-TL Training Curves](assets/tl_training_curves.png)
+
+</details>
+
+**Complete results:** [`model_results.json`](models/model_results.json) · [`best_model_info.json`](models/best_model_info.json)
+
 ---
 
 ## 🎯 Detailed Per-Class Performance
@@ -294,6 +320,10 @@ Based on the selected **FNN-TL (`v4`)** test accuracy of **35.66%** across the *
 |---|---:|---:|
 | Correct Predictions | ~9,580 | ~35.66% |
 | Incorrect Predictions | ~17,284 | ~64.34% |
+
+### Confusion Matrix — Best Overall Model
+
+![Best Model Confusion Matrix](assets/best_model_cm.png)
 
 ### How to Read Evaluation Artifacts in `assets/`
 
@@ -416,10 +446,24 @@ Open the local URL printed in the terminal (default: `http://localhost:8501`).
 
 ---
 
-## 🌐 Demo
+## 🌐 Live Demo
 
-- **Local Demo:** Launch with `pdm run streamlit run app.py` and visit `http://localhost:8501`.
-- **Cloud Deployment Readiness:** The repository structure (`app.py`, `pyproject.toml`, `models/`, `data/`, `assets/`) is organized for seamless deployment to Streamlit Community Cloud or equivalent Python hosting platforms.
+### 🚀 Try RailForecast Online
+
+![Live Demo TBA](https://img.shields.io/badge/Live%20Demo-TBA%20%28To%20Be%20Added%29-lightgrey?logo=streamlit&logoColor=white)
+
+**Public demo:** TBA (To Be Added) — Streamlit Community Cloud deployment is currently pending.
+
+Once deployed, this section will provide direct access to the web app to test demand forecasts, compare models, and explore route traffic patterns without installing Python locally.
+
+- **Single Prediction:** 13-column input form powered by the calibrated **FNN-TL (v4)** pipeline (`Low`, `Medium`, `High`).
+- **Batch CSV Prediction:** Upload route/calendar CSV files for bulk demand-tier scoring.
+- **Model Comparison:** Side-by-side metrics across all 12 trained runs (RF, HistGB, FNN, and FNN-TL).
+- **Route Traffic Analytics:** Aggregated demand summaries and visualizations from the UTS 2025 dataset.
+
+**Local demo:** `http://localhost:8501` (after running `pdm run streamlit run app.py`).
+
+> The application is an academic prototype built for the Machine Learning UAP, not a real-time ticketing or crowd-control system.
 
 ---
 
@@ -479,31 +523,6 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 ├── pyproject.toml                       # PDM project & dependency configuration
 └── LICENSE                              # Apache License 2.0
 ```
-
-<!-- Di bagian Data / EDA -->
-![Route Sparsity and Share](assets/route_sparsity_and_share.png)
-
-<!-- Di bagian Performance Comparison -->
-![Model Performance Comparison](assets/model_comparison.png)
-
-<details open>
-<summary><strong>FNN Training Curves</strong></summary>
-
-![FNN Training Curves](assets/fnn_training_curves.png)
-
-</details>
-
-<details>
-<summary><strong>FNN-TL Training Curves</strong></summary>
-
-![FNN-TL Training Curves](assets/tl_training_curves.png)
-
-</details>
-
-**Complete results:** [`model_results.json`](models/model_results.json) · [`best_model_info.json`](models/best_model_info.json)
-
-<!-- Di bagian Error Analysis -->
-![Best Model Confusion Matrix](assets/best_model_cm.png)
 
 ---
 
@@ -574,8 +593,9 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 
 ### Project Developer
 
-**Fathih** — Machine Learning & Web Application Developer
+**Fathih Imola Satria** — Machine Learning & Web Application Developer
 
+- Student ID: 202510370110319
 - Institution: Universitas Muhammadiyah Malang
 - Course: Machine Learning (UAP)
 - GitHub: [@FathihIm](https://github.com/FathihIm)
@@ -605,6 +625,7 @@ Datasets and third-party libraries remain subject to their respective original l
 ### Project Links
 
 - **Repository:** [RailForecast on GitHub](https://github.com/FathihIm/RailForecast-Unreserved-Railway-Demand-Traffic-Analytics)
+- **Live Demo:** TBA (To Be Added)
 - **Developer:** [Fathih — GitHub](https://github.com/FathihIm)
 
 ---
