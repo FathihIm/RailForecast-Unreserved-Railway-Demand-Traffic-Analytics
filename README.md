@@ -15,8 +15,8 @@
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Test%20Macro%20F1-0.3420-brightgreen" alt="Best test macro F1 (v4)">
-  <img src="https://img.shields.io/badge/Test%20Accuracy-35.66%25-blue" alt="Best test accuracy (v4)">
+  <img src="https://img.shields.io/badge/Test%20Macro%20F1-0.4881-brightgreen" alt="Best test macro F1 (v4)">
+  <img src="https://img.shields.io/badge/Test%20Accuracy-48.91%25-blue" alt="Best test accuracy (v4)">
   <img src="https://img.shields.io/badge/Models-v4%20%26%20v5%20Artifacts-purple" alt="v4 and v5 models">
   <img src="https://img.shields.io/badge/Classes-3%20(Low%20%7C%20Med%20%7C%20High)-8B5CF6" alt="3 demand classes">
   <img src="https://img.shields.io/badge/Dataset-134%2C320%20Rows-20BEFF" alt="134,320 aggregated rows">
