@@ -1,4 +1,3 @@
-# IMPORTANT NOTES : THIS IS STILL UNDER CONSTRUCTION AND WILL BE CONTIUSLY UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED AND FIX OTHER THINGS IN THE PROGRAM
 # 🚆 RailForecast
 
 <div align="center">
@@ -6,7 +5,7 @@
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Live%20Demo-TBA-lightgrey?logo=streamlit&logoColor=white" alt="Live Demo TBA">
+  <a href="https://railforecast-unreserved-railway-demand-traffic-analytics-zphsx.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Live Demo"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python"></a>
   <a href="https://www.tensorflow.org/"><img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white" alt="TensorFlow"></a>
   <a href="https://keras.io/"><img src="https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white" alt="Keras"></a>
@@ -16,9 +15,9 @@
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Test%20Macro%20F1-0.3420-brightgreen" alt="Best test macro F1">
-  <img src="https://img.shields.io/badge/Test%20Accuracy-35.66%25-blue" alt="Best test accuracy">
-  <img src="https://img.shields.io/badge/Models-12%20(4%20Architectures)-purple" alt="12 models across 4 architectures">
+  <img src="https://img.shields.io/badge/Test%20Macro%20F1-0.3420-brightgreen" alt="Best test macro F1 (v4)">
+  <img src="https://img.shields.io/badge/Test%20Accuracy-35.66%25-blue" alt="Best test accuracy (v4)">
+  <img src="https://img.shields.io/badge/Models-v4%20%26%20v5%20Artifacts-purple" alt="v4 and v5 models">
   <img src="https://img.shields.io/badge/Classes-3%20(Low%20%7C%20Med%20%7C%20High)-8B5CF6" alt="3 demand classes">
   <img src="https://img.shields.io/badge/Dataset-134%2C320%20Rows-20BEFF" alt="134,320 aggregated rows">
 </div>
@@ -58,9 +57,9 @@
 
 ## 🎯 Overview
 
-**RailForecast** (`v4`) is a machine learning and deep learning analytics application built to forecast unreserved railway passenger demand levels (*Low*, *Medium*, and *High*) at the route level. Unlike reserved train seating, unreserved railway demand is highly volatile and noisy—making strict leakage prevention, class-imbalance handling, and calibrated decision thresholds essential.
+**RailForecast** is a machine learning and deep learning analytics application built to forecast unreserved railway passenger demand levels (*Low*, *Medium*, and *High*) at the route level. Unlike reserved train seating, unreserved railway demand is highly volatile and noisy—making strict leakage prevention, class-imbalance handling, and calibrated decision thresholds essential.
 
-The project compares **12 trained model configurations** across four distinct modeling families—**Random Forest**, **HistGradientBoosting**, **Feedforward Neural Network (FNN)**, and **Transfer Learning FNN (FNN-TL)** with a **Denoising Autoencoder**—paired with a clean **ToQger-themed Streamlit dashboard** for single predictions, batch CSV scoring, model comparisons, and route traffic analytics.
+The repository includes the **`v4` baseline pipeline** (**12 trained model configurations** across **Random Forest**, **HistGradientBoosting**, **Feedforward Neural Network (FNN)**, and **Transfer Learning FNN (FNN-TL)** with a **Denoising Autoencoder**) alongside **`v5` scripts, ordinal/classifier model artifacts (`models/v5/`), and diagnostic plots (`assets/v5/`)**, paired with a **ToQger-themed Streamlit dashboard** deployed on Streamlit Community Cloud.
 
 ### 🎓 Academic Context
 
@@ -74,11 +73,12 @@ The project compares **12 trained model configurations** across four distinct mo
 
 ### 🌟 Project Highlights
 
-- **134,320 aggregated rows** built from the Kaggle Indian Railway (UTS 2025) unreserved booking dataset, engineered into **71 input features** from **13 source/dashboard columns**.
+- **134,320 aggregated rows** built from the Kaggle Indian Railway (UTS 2025) unreserved booking dataset, engineered into **71 input features** (`v4`) from **13 source/dashboard columns**.
 - Route-stratified **64% / 16% / 20%** Train / Validation / Test split with **strict train-only historical profiling** and tertile thresholds to prevent data leakage.
-- **12 model runs** spanning classical ensembles and neural networks: Random Forest, HistGradientBoosting, FNN, and FNN-TL.
-- Best selected model (**FNN-TL with Denoising Autoencoder + SMOTE + Jitter 2x + Macro F1 calibration**) achieving **35.66% Test Accuracy** and **0.3420 Test Macro F1**—up **+2.16 percentage points** in accuracy and **+0.0115** in Macro F1 over `v3`.
-- Reproducible **PDM** environment (`pyproject.toml`), standalone training script (`train.py`), Colab notebook (`RailForecast_UAP_Training.ipynb`), and interactive **ToQger-themed** Streamlit dashboard (`app.py`).
+- **12 `v4` model runs** spanning classical ensembles and neural networks: Random Forest, HistGradientBoosting, FNN, and FNN-TL.
+- Confirmed `v4` best selected model (**FNN-TL with Denoising Autoencoder + SMOTE + Jitter 2x + Macro F1 calibration**) achieving **35.66% Test Accuracy** and **0.3420 Test Macro F1**—up **+2.16 percentage points** in accuracy and **+0.0115** in Macro F1 over `v3`.
+- Extended **`v5` pipeline & artifacts** (`train_v5.py`, `models/v5/`, `assets/v5/`) covering ordinal neural/boosting regressors (`fnn_ordinal_*`, `fnn_tl_ordinal_v5`, `hgbr_ordinal_*`) and classifiers (`rf_clf_v5`, `hgb_clf_v5*`).
+- Reproducible environment via **PDM** (`pyproject.toml`, `pdm.lock`) and `requirements.txt`, artifact verification (`check_artifacts.py`), sklearn rebuild utility (`rebuild_sklearn.py`), and live **Streamlit** dashboard (`app.py`).
 
 > RailForecast is an academic prototype for tabular demand-level classification on historical unreserved booking records, not a real-time railway ticketing or crowd-control system.
 
@@ -94,7 +94,7 @@ The project compares **12 trained model configurations** across four distinct mo
 | Source | Kaggle |
 | Aggregated Records | 134,320 rows |
 | Source / Dashboard Input Columns | 13 columns |
-| Engineered Input Features | 71 features (calendar, route, and train-only historical profiles) |
+| Engineered Input Features (`v4`) | 71 features (calendar, route, and train-only historical profiles) |
 | Prediction Granularity | Route-level demand |
 | Target Classes | 3 (`Low`, `Medium`, `High`) |
 | Labeling Strategy | Train-only tertile thresholds |
@@ -139,7 +139,7 @@ To keep evaluation realistic and prevent target leakage:
 
 ## ⚙️ Data Preprocessing
 
-All 12 model configurations share the same route-stratified split and anti-leakage feature pipeline so comparisons remain fair and reproducible.
+All 12 `v4` model configurations share the same route-stratified split and anti-leakage feature pipeline so comparisons remain fair and reproducible.
 
 ```text
 Indian Railway UTS 2025 Dataset (Kaggle)
@@ -154,14 +154,14 @@ Feature Engineering (71 features: calendar + route + train-only history)
     ↓
 Training-Only Augmentation (SMOTE + Jitter 2x)
     ↓
-Model Training (12 runs across 4 architectures)
+Model Training (12 v4 runs across 4 architectures · v5 ordinal/clf extensions)
     ↓
 Train-Only Macro F1 Calibration
     ↓
-Held-out Testing & Artifact Export (models/ · data/ · assets/)
+Held-out Testing & Artifact Export (models/ · models/v5/ · data/ · assets/)
 ```
 
-### Pipeline Configuration
+### Pipeline Configuration (`v4`)
 
 | Stage | Configuration | Applied To |
 |---|---|---|
@@ -176,42 +176,42 @@ Held-out Testing & Artifact Export (models/ · data/ · assets/)
 
 ## 🏗️ Models Architecture
 
-Twelve model runs are trained and evaluated across four complementary architectures.
+Twelve `v4` model runs are trained and evaluated across four complementary architectures, complemented by `v5` ordinal and classifier variants inside `models/v5/`.
 
 ### 1️⃣ Random Forest (RF)
 
 An ensemble bagging classifier that builds multiple decision trees on randomized subsets of data and features to capture non-linear route and calendar interactions without requiring gradient optimization.
 
 - **Role:** Classical tree-based ensemble baseline.
-- **Artifact Format:** Serialized `.pkl` model inside `models/`.
+- **Artifact Format:** Serialized `.pkl` model inside `models/` (`rf_Baseline.pkl`, `rf_SMOTE.pkl`, `rf_SMOTE_Jitter.pkl`) and `models/v5/rf_clf_v5.pkl`.
 - **Key Characteristic:** Strong interpretability of tabular splits and robustness to monotonic scaling differences.
 
 ---
 
-### 2️⃣ HistGradientBoosting (HGB)
+### 2️⃣ HistGradientBoosting (HGB / HGBR)
 
-A histogram-based gradient boosting classifier designed for large tabular datasets (134,320 rows × 71 features), binning continuous features to accelerate sequential residual boosting.
+A histogram-based gradient boosting family designed for large tabular datasets, binning continuous features to accelerate sequential residual boosting.
 
 - **Role:** High-efficiency boosting baseline for structured tabular data.
-- **Artifact Format:** Serialized `.pkl` model inside `models/`.
+- **Artifact Format:** Serialized `.pkl` models inside `models/` (`hgb_*.pkl`) and `models/v5/` (`hgb_clf_v5*.pkl`, `hgbr_ordinal_*.pkl`).
 - **Key Characteristic:** Fast iterative training on medium-to-large tabular feature matrices while modeling complex feature interactions.
 
 ---
 
 ### 3️⃣ FNN (Feedforward Neural Network)
 
-A standalone neural baseline trained directly on the 71 engineered tabular features without unsupervised pretraining, establishing the neural performance floor before transfer learning.
+A standalone neural baseline trained directly on the engineered tabular features without unsupervised pretraining, establishing the neural performance floor before transfer learning.
 
 - **Role:** Deep learning baseline for comparison against pretrained representations.
-- **Artifact Format:** Saved `.keras` model inside `models/`.
+- **Artifact Format:** Saved `.keras` models inside `models/` (`fnn_*.keras`) and ordinal variants in `models/v5/` (`fnn_ordinal_71.keras`, `fnn_ordinal_v5.keras`).
 
 ---
 
 ### 4️⃣ FNN-TL (Transfer Learning via Denoising Autoencoder)
 
-The flagship architecture introduced in RailForecast `v4`. Rather than learning directly from raw noisy inputs, **FNN-TL** first pretrains a **Denoising Autoencoder** on the tabular feature space to learn noise-robust latent representations, then transfers the encoder weights into a supervised Feedforward Neural Network classifier.
+The flagship architecture introduced in RailForecast `v4` (and extended to ordinal training in `models/v5/fnn_tl_ordinal_v5.keras`). Rather than learning directly from raw noisy inputs, **FNN-TL** first pretrains a **Denoising Autoencoder** on the tabular feature space to learn noise-robust latent representations, then transfers the encoder weights into a supervised Feedforward Neural Network.
 
-**Architecture Overview:**
+**Architecture Overview (`v4`):**
 
 ```text
 Stage 1 — Unsupervised Pretraining (Denoising Autoencoder · 8 epochs)
@@ -242,13 +242,13 @@ Train-Only Macro F1 Calibration
 | Augmentation Scenario | SMOTE + Jitter 2x (train-only) |
 | Post-processing | Train-only Macro F1 calibration |
 
-**Result:** **FNN-TL (`v4`)** achieved the strongest balanced performance across iterations and was selected as the default deployment model inside `app.py`.
+**Result:** **FNN-TL (`v4`)** achieved the strongest confirmed balanced performance in the `v4` suite and is kept in `models/` alongside the `v5` artifacts in `models/v5/`.
 
 ---
 
 ## 📊 Performance Comparison
 
-### 🏆 Version Progression of Selected Model (`FNN-TL`)
+### 🏆 Version Progression of Selected Model (`FNN-TL`, v3 → v4)
 
 Evaluated on the held-out test split of **26,864 rows**:
 
@@ -257,23 +257,30 @@ Evaluated on the held-out test split of **26,864 rows**:
 | **v3** | FNN-TL (SMOTE + Jitter 2x) | 33.50% | `0.3305` | Baseline |
 | **v4** | **FNN-TL (Denoising Autoencoder + SMOTE + Jitter 2x + Macro F1 Calibration)** | **35.66%** | **`0.3420`** | **+2.16 pp Accuracy · +0.0115 Macro F1 (+3.48%)** |
 
-### 📈 Visualization of Selected Model Progression
+### 📈 Visualization of Model Comparison (`v4` & `v5`)
 
-![Model Performance Comparison](assets/model_comparison.png)
+![Model Performance Comparison v4](assets/model_comparison.png)
 
 ```text
-Test Accuracy (%)
+Test Accuracy (%) — Confirmed v3 vs v4
 FNN-TL v4  ███████████████████████████████████▋   35.66%
 FNN-TL v3  █████████████████████████████████▌     33.50%
 
-Test Macro F1
+Test Macro F1 — Confirmed v3 vs v4
 FNN-TL v4  ██████████████████████████████████▏    0.3420
 FNN-TL v3  █████████████████████████████████      0.3305
 ```
 
+<details>
+<summary><strong>v5 Model Comparison Chart</strong></summary>
+
+![Model Performance Comparison v5](assets/v5/v5_model_comparison.png)
+
+</details>
+
 ### 📋 Model Experiment Coverage
 
-All 12 trained models across the four architectures are logged in local evaluation artifacts (`models/` JSON metadata and `assets/` plots) and viewable interactively on the **Model Comparison** page of the Streamlit dashboard.
+All trained models across `v4` and `v5` are logged in JSON artifacts (`models/` and `models/v5/`) and viewable interactively in the Streamlit dashboard.
 
 <details open>
 <summary><strong>Model Families Evaluated in v4 Pipeline (12 Total Runs)</strong></summary>
@@ -283,7 +290,7 @@ All 12 trained models across the four architectures are logged in local evaluati
 | Random Forest | Bagging Ensemble | `.pkl` | Comparison baseline (metrics in dashboard & `models/` JSON) |
 | HistGradientBoosting | Histogram Boosting | `.pkl` | Comparison baseline (metrics in dashboard & `models/` JSON) |
 | FNN | Feedforward Neural Network | `.keras` | Deep learning baseline (metrics in dashboard & `models/` JSON) |
-| **FNN-TL** | **Denoising Autoencoder + FNN** | **`.keras`** | **Selected Best (`35.66%` Acc · `0.3420` Macro F1)** |
+| **FNN-TL** | **Denoising Autoencoder + FNN** | **`.keras`** | **Selected Best v4 (`35.66%` Acc · `0.3420` Macro F1)** |
 
 </details>
 
@@ -303,7 +310,9 @@ All 12 trained models across the four architectures are logged in local evaluati
 
 </details>
 
-**Complete results:** [`model_results.json`](models/model_results.json) · [`best_model_info.json`](models/best_model_info.json)
+**Complete results:**
+- `v4`: [`model_results.json`](models/model_results.json) · [`best_model_info.json`](models/best_model_info.json)
+- `v5`: [`v5_results.json`](models/v5/v5_results.json) · [`v5_best_model_info.json`](models/v5/v5_best_model_info.json) · [`meta_v5.json`](models/v5/meta_v5.json)
 
 ---
 
@@ -311,9 +320,16 @@ All 12 trained models across the four architectures are logged in local evaluati
 
 The classification problem balances three demand tiers—`Low`, `Medium`, and `High`—defined by train-only tertile thresholds across route demand.
 
-- Class-level **Precision**, **Recall**, and **F1-score** across all 12 trained models are generated during `train.py` evaluation and exported alongside visualization graphics in `assets/`.
+- Class-level **Precision**, **Recall**, and **F1-score** across trained models are generated during `train.py` / `train_v5.py` evaluation and exported alongside visualization graphics in `assets/` and `assets/v5/`.
 - Macro averaging (**Macro F1**) is prioritized over raw accuracy so that performance on one demand tier cannot mask collapse on the other two tiers.
-- Explore full per-class breakdowns and evaluation charts interactively inside the Streamlit dashboard (`app.py`).
+- Explore full per-class breakdowns and **`v5` Medium-class focus diagnostics** (`assets/v5/v5_medium_focus.png`) inside the repository and Streamlit dashboard (`app.py`).
+
+<details>
+<summary><strong>v5 Medium-Class Focus Diagnostic</strong></summary>
+
+![v5 Medium Focus](assets/v5/v5_medium_focus.png)
+
+</details>
 
 ---
 
@@ -328,7 +344,14 @@ Based on the selected **FNN-TL (`v4`)** test accuracy of **35.66%** across the *
 
 ### Confusion Matrix — Best Overall Model
 
-![Best Model Confusion Matrix](assets/best_model_cm.png)
+![Best Model Confusion Matrix v4](assets/best_model_cm.png)
+
+<details>
+<summary><strong>Confusion Matrix — v5 Best Model</strong></summary>
+
+![Best Model Confusion Matrix v5](assets/v5/v5_best_cm.png)
+
+</details>
 
 ### How to Read Evaluation Artifacts in `assets/`
 
@@ -346,18 +369,18 @@ Based on the selected **FNN-TL (`v4`)** test accuracy of **35.66%** across the *
 
 ## 📊 Comprehensive Model Comparison
 
-### Strengths & Weaknesses
+### Strengths & Weaknesses (`v4` Suite)
 
 | Model | Strengths | Weaknesses | Suggested Use |
 |---|---|---|---|
 | **Random Forest** | Handles non-linear tabular splits well; straightforward ensemble baseline | Larger memory footprint; limited representation smoothing on noisy continuous interactions | Tree-based benchmark |
 | **HistGradientBoosting** | Fast binned boosting over 134,320 rows; strong tabular interaction modeling | Sensitive to noisy labels near tertile cutoffs | High-speed tabular benchmark |
 | **FNN** | Learns continuous feature combinations end-to-end | Vulnerable to feature noise without representation pretraining | Neural baseline |
-| **FNN-TL (v4)** | Pretrained Denoising Autoencoder improves noise resilience; highest confirmed Macro F1 (`0.3420`) and Accuracy (`35.66%`) | Requires two-stage training (8 + 16 epochs) and TensorFlow runtime | **Default deployment model** |
+| **FNN-TL (v4)** | Pretrained Denoising Autoencoder improves noise resilience; highest confirmed v4 Macro F1 (`0.3420`) and Accuracy (`35.66%`) | Requires two-stage training (8 + 16 epochs) and TensorFlow runtime | **Confirmed v4 benchmark model** |
 
-### 🏆 Model Selection
+### 🏆 Model Selection (`v4` Baseline)
 
-- **Default model:** **FNN-TL (`v4`)** — trained with **SMOTE + Jitter 2x**, Denoising Autoencoder pretraining (8 epochs + 16 epochs), and train-only Macro F1 calibration.
+- **Best confirmed `v4` model:** **FNN-TL (`v4`)** — trained with **SMOTE + Jitter 2x**, Denoising Autoencoder pretraining (8 epochs + 16 epochs), and train-only Macro F1 calibration.
 - **Improvement over `v3`:** **+0.0115 Macro F1** (`+3.48%` relative gain) and **+2.16 percentage points** in held-out Test Accuracy.
 
 ---
@@ -368,19 +391,19 @@ The Streamlit web application (`app.py`) features a clean **ToQger-inspired them
 
 ### 🚂 Single Demand Prediction
 - Clean **13-column** input form aligned with the dataset structure.
-- Automatically transforms user inputs into the full **71-feature** inference pipeline using saved training artifacts.
-- Outputs predicted demand tier (`Low`, `Medium`, or `High`) using the calibrated **FNN-TL** model.
+- Automatically transforms user inputs into the full feature inference pipeline using saved training artifacts.
+- Outputs predicted demand tier (`Low`, `Medium`, or `High`).
 
 ### 📄 Batch CSV Prediction
 - Upload a CSV file containing route/calendar rows matching the expected input schema.
 - Run bulk demand-tier inference in a single click for multi-route planning or scenario testing.
 
 ### 📊 Model Comparison
-- Side-by-side comparison across the **12 trained models** (RF, HistGB, FNN, and FNN-TL).
-- Highlights the impact of augmentation (**SMOTE + Jitter 2x**), transfer learning, and Macro F1 calibration.
+- Side-by-side comparison across trained model suites (`v4` and `v5` artifacts stored in `models/` and `models/v5/`).
+- Highlights the impact of augmentation (**SMOTE + Jitter 2x**), transfer learning, ordinal approaches, and Macro F1 calibration.
 
 ### 🗺️ Route Traffic Analytics
-- Interactive summaries and traffic visualizations derived from the aggregated CSVs in `data/` and evaluation graphics in `assets/`.
+- Interactive summaries and traffic visualizations derived from the aggregated CSVs in `data/` and evaluation graphics in `assets/` and `assets/v5/`.
 
 ---
 
@@ -388,8 +411,8 @@ The Streamlit web application (`app.py`) features a clean **ToQger-inspired them
 
 ### Prerequisites
 
-- **Python** (compatible with dependencies specified in `pyproject.toml`)
-- **PDM** (Python Dependency Manager)
+- **Python** (compatible with dependencies specified in `pyproject.toml` / `requirements.txt`)
+- **PDM** (optional, recommended for local dev) or **pip**
 - **Git**
 
 ### Step 1: Clone the Repository
@@ -399,28 +422,45 @@ git clone [https://github.com/FathihIm/RailForecast-Unreserved-Railway-Demand-Tr
 cd RailForecast-Unreserved-Railway-Demand-Traffic-Analytics
 ```
 
-### Step 2: Install Dependencies via PDM
+### Step 2: Install Dependencies
+
+**Option A — Using PDM (recommended):**
 
 ```bash
 pdm install
 ```
 
-Dependencies—including **Streamlit** and **TensorFlow**—are managed cleanly through `pyproject.toml`.
+**Option B — Using pip:**
+
+```bash
+pip install -r requirements.txt
+```
 
 ### Step 3: Verify Local Artifacts
 
-Confirm that the project directories contain the required files before starting the dashboard:
-
-- `models/` — saved `.keras` and `.pkl` model artifacts alongside evaluation/config JSON metadata
-- `data/` — aggregated CSV summaries and EDA outputs
-- `assets/` — generated evaluation charts and dashboard visual assets
-
-### Step 4: (Optional) Reproduce Training
-
-To rerun preprocessing, all 12 training runs, Macro F1 calibration, and artifact export:
+Run the artifact verification script before starting the dashboard:
 
 ```bash
+pdm run python check_artifacts.py
+```
+
+Confirm that the project directories contain the required files:
+
+- `models/` & `models/v5/` — saved `.keras` and `.pkl` model artifacts alongside JSON metadata
+- `data/` — aggregated CSV summaries and EDA outputs (8 files)
+- `assets/` & `assets/v5/` — generated evaluation charts and diagnostic visuals
+
+### Step 4: (Optional) Reproduce Training or Rebuild Models
+
+```bash
+# v4 training pipeline
 pdm run python train.py
+
+# v5 training pipeline (ordinal & classifier variants)
+pdm run python train_v5.py
+
+# Rebuild scikit-learn serialized models if needed across sklearn versions
+pdm run python rebuild_sklearn.py
 ```
 
 ### Step 5: Launch the Streamlit Dashboard
@@ -437,17 +477,21 @@ Open the local URL printed in the terminal (default: `http://localhost:8501`).
 
 ### Using the Web Dashboard
 
-1. Run `pdm run streamlit run app.py`.
-2. Open **Single Prediction** to enter the **13** route and calendar inputs and inspect the predicted demand tier (`Low`, `Medium`, `High`).
+1. Open the deployed app at [RailForecast Live Demo](https://railforecast-unreserved-railway-demand-traffic-analytics-zphsx.streamlit.app/) or run `pdm run streamlit run app.py` locally.
+2. Open **Single Prediction** to enter route and calendar inputs and inspect the predicted demand tier (`Low`, `Medium`, `High`).
 3. Switch to **Batch CSV** to score multiple rows at once from an uploaded CSV file.
 4. Inspect **Model Comparison** and **Route Traffic Analytics** to review model evaluations and historical congestion patterns.
 
-### Reproducing the ML Pipeline
+### Repository Scripts
 
-| Option | File | Purpose |
-|---|---|---|
-| Script Pipeline | `train.py` | End-to-end preprocessing, feature engineering, 12-model training, calibration, and artifact export |
-| Notebook Pipeline | `RailForecast_UAP_Training.ipynb` | Interactive training workflow designed for Google Colab / Jupyter execution |
+| File | Purpose |
+|---|---|
+| `app.py` | ToQger-themed Streamlit analytics and prediction dashboard |
+| `train.py` | Main `v4` preprocessing, feature engineering, 12-model training, calibration & export script |
+| `train_v4_reference.py` | Reference `v4` training script |
+| `train_v5.py` | Extended `v5` training pipeline generating `models/v5/` and `assets/v5/` artifacts |
+| `check_artifacts.py` | Sanity-check script verifying required models, metadata, and assets |
+| `rebuild_sklearn.py` | Helper script to rebuild scikit-learn `.pkl` artifacts for environment compatibility |
 
 ---
 
@@ -455,15 +499,15 @@ Open the local URL printed in the terminal (default: `http://localhost:8501`).
 
 ### 🚀 Try RailForecast Online
 
-![Live Demo TBA](https://img.shields.io/badge/Live%20Demo-TBA%20%28To%20Be%20Added%29-lightgrey?logo=streamlit&logoColor=white)
+[![Open in Streamlit](https://img.shields.io/badge/Open%20Live%20App-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://railforecast-unreserved-railway-demand-traffic-analytics-zphsx.streamlit.app/)
 
-**Public demo:** TBA (To Be Added).
+**Public URL:** https://railforecast-unreserved-railway-demand-traffic-analytics-zphsx.streamlit.app/
 
-Once deployed, this section will provide direct access to the web app to test demand forecasts, compare models, and explore route traffic patterns without installing Python locally.
+Access the deployed web app directly without installing Python locally:
 
-- **Single Prediction:** 13-column input form powered by the calibrated **FNN-TL (v4)** pipeline (`Low`, `Medium`, `High`).
+- **Single Prediction:** Interactive input form powered by saved RailForecast model artifacts (`Low`, `Medium`, `High`).
 - **Batch CSV Prediction:** Upload route/calendar CSV files for bulk demand-tier scoring.
-- **Model Comparison:** Side-by-side metrics across all 12 trained runs (RF, HistGB, FNN, and FNN-TL).
+- **Model Comparison:** Side-by-side metrics across trained runs.
 - **Route Traffic Analytics:** Aggregated demand summaries and visualizations from the UTS 2025 dataset.
 
 **Local demo:** `http://localhost:8501` (after running `pdm run streamlit run app.py`).
@@ -483,11 +527,11 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 ├── assets/
 │   ├── v5/
 │   │   ├── v5_best_cm.png               # Confusion matrix of the best v5 model
-│   │   ├── v5_medium_focus.png          # Evaluation plot focusing on Medium class (v5)
-│   │   └── v5_model_comparison.png      # Model performance comparison chart (v5)
-│   ├── best_model_cm.png                # Confusion matrix of the selected best model
+│   │   ├── v5_medium_focus.png          # v5 Medium-class diagnostic visualization
+│   │   └── v5_model_comparison.png      # v5 model performance comparison chart
+│   ├── best_model_cm.png                # Confusion matrix of the selected v4 best model
 │   ├── fnn_training_curves.png          # Training curves for FNN baseline models
-│   ├── model_comparison.png             # Performance comparison across all 12 models
+│   ├── model_comparison.png             # Performance comparison across v4 models
 │   ├── route_sparsity_and_share.png     # Route sparsity and demand share visualization
 │   └── tl_training_curves.png           # Training curves for FNN-TL models
 │
@@ -503,23 +547,23 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 │
 ├── models/
 │   ├── v5/
-│   │   ├── encoder_v5.keras             # Denoising Autoencoder encoder (v5)
-│   │   ├── fnn_ordinal_71.keras         # Ordinal FNN model with 71 features (v5)
-│   │   ├── fnn_ordinal_v5.keras         # Ordinal FNN model (v5)
+│   │   ├── encoder_v5.keras             # v5 Denoising Autoencoder encoder
+│   │   ├── fnn_ordinal_71.keras         # Ordinal FNN (71-feature baseline)
+│   │   ├── fnn_ordinal_v5.keras         # Ordinal FNN (v5)
 │   │   ├── fnn_tl_ordinal_v5.keras      # Ordinal Transfer Learning FNN (v5)
-│   │   ├── hgb_clf_v5.pkl               # HistGradientBoosting classifier (v5)
-│   │   ├── hgb_clf_v5_bal.pkl           # Balanced HistGradientBoosting classifier (v5)
-│   │   ├── hgbr_ordinal_71_poisson.pkl  # Ordinal HGB Regressor, 71 feats, Poisson (v5)
-│   │   ├── hgbr_ordinal_71_sq.pkl       # Ordinal HGB Regressor, 71 feats, Squared Error (v5)
-│   │   ├── hgbr_ordinal_v5_abs.pkl      # Ordinal HGB Regressor, Absolute Error (v5)
-│   │   ├── hgbr_ordinal_v5_poisson.pkl  # Ordinal HGB Regressor, Poisson (v5)
-│   │   ├── hgbr_ordinal_v5_sq.pkl       # Ordinal HGB Regressor, Squared Error (v5)
-│   │   ├── meta_v5.json                 # Feature schema and pipeline metadata (v5)
-│   │   ├── rf_clf_v5.pkl                # Random Forest classifier (v5)
-│   │   ├── scaler_v5.pkl                # Fitted feature scaler (v5)
-│   │   ├── v5_best_model_info.json      # Metadata of the selected best model (v5)
-│   │   └── v5_results.json              # Evaluation metrics across v5 models
-│   ├── best_model_info.json             # Metadata of the selected best model
+│   │   ├── hgb_clf_v5.pkl               # HistGradientBoosting Classifier (v5)
+│   │   ├── hgb_clf_v5_bal.pkl           # HistGradientBoosting Classifier Balanced (v5)
+│   │   ├── hgbr_ordinal_71_poisson.pkl  # HGB Regressor Ordinal 71-feat (Poisson loss)
+│   │   ├── hgbr_ordinal_71_sq.pkl       # HGB Regressor Ordinal 71-feat (Squared error)
+│   │   ├── hgbr_ordinal_v5_abs.pkl      # HGB Regressor Ordinal v5 (Absolute error)
+│   │   ├── hgbr_ordinal_v5_poisson.pkl  # HGB Regressor Ordinal v5 (Poisson loss)
+│   │   ├── hgbr_ordinal_v5_sq.pkl       # HGB Regressor Ordinal v5 (Squared error)
+│   │   ├── meta_v5.json                 # v5 feature schema and pipeline metadata
+│   │   ├── rf_clf_v5.pkl                # Random Forest Classifier (v5)
+│   │   ├── scaler_v5.pkl                # Fitted feature scaler (v5, train-only)
+│   │   ├── v5_best_model_info.json      # Metadata of the best v5 model
+│   │   └── v5_results.json              # Consolidated v5 evaluation metrics
+│   ├── best_model_info.json             # Metadata of the selected v4 best model
 │   ├── encoder_Baseline.keras           # Denoising Autoencoder encoder (Baseline)
 │   ├── encoder_SMOTE.keras              # Denoising Autoencoder encoder (SMOTE)
 │   ├── encoder_SMOTE_Jitter.keras       # Denoising Autoencoder encoder (SMOTE + Jitter)
@@ -533,26 +577,26 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 │   ├── hgb_Baseline.pkl                 # HistGradientBoosting (Baseline)
 │   ├── hgb_SMOTE.pkl                    # HistGradientBoosting (SMOTE)
 │   ├── hgb_SMOTE_Jitter.pkl             # HistGradientBoosting (SMOTE + Jitter)
-│   ├── meta.json                        # Feature schema, thresholds, and pipeline metadata
-│   ├── model_results.json               # Consolidated evaluation metrics across 12 runs
+│   ├── meta.json                        # Feature schema, thresholds, and v4 metadata
+│   ├── model_results.json               # Consolidated evaluation metrics (12 v4 runs)
 │   ├── rf_Baseline.pkl                  # Random Forest (Baseline)
 │   ├── rf_SMOTE.pkl                     # Random Forest (SMOTE)
 │   ├── rf_SMOTE_Jitter.pkl              # Random Forest (SMOTE + Jitter)
-│   ├── scaler.pkl                       # Fitted feature scaler (train-only)
+│   ├── scaler.pkl                       # Fitted feature scaler (v4, train-only)
 │   └── tl_histories.json                # Per-epoch training history for FNN-TL models
 │
 ├── .gitignore                           # Excludes raw datasets and local environment files
 ├── README.md                            # Project documentation
 ├── STATUS_V4_WIP.txt                    # RailForecast v4 progress notes
 ├── app.py                               # ToQger-themed Streamlit analytics dashboard
-├── check_artifacts.py                   # Script to verify model and data artifacts
-├── pdm.lock                             # PDM dependency lock file
+├── check_artifacts.py                   # Artifact integrity and schema checker
+├── pdm.lock                             # Locked dependency versions for PDM
 ├── pyproject.toml                       # PDM project & dependency configuration
-├── rebuild_sklearn.py                   # Helper script to rebuild scikit-learn artifacts
-├── requirements.txt                     # Pip-compatible dependency list
-├── train.py                             # Preprocessing, training, calibration & export script
-├── train_v4_reference.py                # Reference training script for v4
-└── train_v5.py                          # Training script for v5 models
+├── rebuild_sklearn.py                   # Helper to rebuild sklearn .pkl artifacts
+├── requirements.txt                     # Pip requirements for deployment (Streamlit Cloud)
+├── train.py                             # Preprocessing, v4 training, calibration & export
+├── train_v4_reference.py                # Reference v4 training script
+└── train_v5.py                          # Extended v5 training script (ordinal & classifiers)
 ```
 
 ---
@@ -565,9 +609,10 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 ![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 
-### Web Dashboard
+### Web Dashboard & Deployment
 
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Streamlit Cloud](https://img.shields.io/badge/Streamlit%20Cloud-Deployed-FF4B4B?logo=streamlit&logoColor=white)
 
 ### Data Processing & Visualization
 
@@ -579,7 +624,6 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![PDM](https://img.shields.io/badge/PDM-6C47FF)
-![Jupyter](https://img.shields.io/badge/Jupyter-Colab-F37626?logo=jupyter&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-Version%20Control-181717?logo=github&logoColor=white)
 
 ---
@@ -591,11 +635,11 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 1. Integrate external context features—weather forecasts, public holidays, and major festival calendars—to reduce class overlap.
 2. Add local explainability (e.g., feature attribution charts) inside the Single Prediction view so users see *why* a route is predicted as `Low`, `Medium`, or `High`.
 3. Expand temporal forecasting with sequence-aware models or rolling-window demand trajectories.
-4. Deploy a live public Streamlit Community Cloud instance linked directly from this README.
+4. Automate artifact validation (`check_artifacts.py`) via GitHub Actions before Streamlit Cloud redeploys.
 
 ### 🔬 Research Directions
 
-- Explore ordinal classification losses tailored to ordered demand tiers (`Low < Medium < High`).
+- Further tune ordinal classification and regression losses (`v5` experiments) tailored to ordered demand tiers (`Low < Medium < High`).
 - Benchmark gradient-boosted decision trees with expanded hyperparameter search (e.g., Optuna) against deeper tabular neural architectures.
 - Investigate time-based rolling validation splits alongside route-stratified splits to stress-test seasonal drift.
 - Test post-hoc probability calibration methods (temperature scaling, isotonic regression) against Macro F1 threshold tuning.
@@ -631,7 +675,7 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 - Course: Machine Learning (UAP)
 - GitHub: [@FathihIm](https://github.com/FathihIm)
 
-Responsibilities include dataset aggregation and anti-leakage feature engineering, training and calibrating 12 models across 4 architectures, developing the ToQger-themed Streamlit dashboard, and compiling project documentation.
+Responsibilities include dataset aggregation and anti-leakage feature engineering, training and calibrating `v4` and `v5` models across tree ensembles and neural architectures, developing and deploying the ToQger-themed Streamlit dashboard, and compiling project documentation.
 
 ---
 
@@ -656,7 +700,7 @@ Datasets and third-party libraries remain subject to their respective original l
 ### Project Links
 
 - **Repository:** [RailForecast on GitHub](https://github.com/FathihIm/RailForecast-Unreserved-Railway-Demand-Traffic-Analytics)
-- **Live Demo:** TBA (To Be Added)
+- **Live Demo:** [RailForecast on Streamlit Cloud](https://railforecast-unreserved-railway-demand-traffic-analytics-zphsx.streamlit.app/)
 - **Developer:** [Fathih — GitHub](https://github.com/FathihIm)
 
 ---
@@ -674,15 +718,15 @@ Datasets and third-party libraries remain subject to their respective original l
 
 | Metric | Value |
 |---|---|
-| Best Test Macro F1 | 0.3420 (FNN-TL v4) |
-| Best Test Accuracy | 35.66% (FNN-TL v4) |
-| Gain Over v3 | +0.0115 Macro F1 · +2.16 pp Accuracy |
-| Total Model Runs | 12 (across 4 architectures) |
+| Best Test Macro F1 (`v4`) | 0.3420 (FNN-TL v4) |
+| Best Test Accuracy (`v4`) | 35.66% (FNN-TL v4) |
+| Gain Over `v3` | +0.0115 Macro F1 · +2.16 pp Accuracy |
+| Model Suites in Repo | `v4` (12 runs in `models/`) + `v5` (13 model files in `models/v5/`) |
 | Demand Classes | 3 (`Low`, `Medium`, `High`) |
 | Aggregated Dataset Size | 134,320 rows |
 | Split (Train / Val / Test) | 85,964 / 21,492 / 26,864 (64% / 16% / 20%) |
-| Core Input Columns / Features | 13 columns → 71 features |
-| Pretraining / Fine-tuning Epochs | 8 epochs (AE) + 16 epochs (FNN-TL) |
+| Core Input Columns / Features (`v4`) | 13 columns → 71 features |
+| Pretraining / Fine-tuning Epochs (`v4`) | 8 epochs (AE) + 16 epochs (FNN-TL) |
 | License | Apache 2.0 |
 
 </div>
