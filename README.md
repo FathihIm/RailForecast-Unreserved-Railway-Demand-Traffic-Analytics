@@ -1,14 +1,19 @@
-# IMPORTANT NOTES : THIS IS STILL UNDERCONSTRUCTION AND WILL BE UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED
+# IMPORTANT NOTES : THIS IS STILL UNDER CONSTRUCTION AND WILL BE UPDATED TO PROVIDE THE LINK OF THE LIVE DEMO ONCE IT'S DELPOYED
 # 🚆 RailForecast
-### Unreserved Railway Demand & Traffic Analytics with Transfer Learning and Interactive Dashboard
 
-![Live Demo TBA](https://img.shields.io/badge/Live%20Demo-TBA%20%28To%20Be%20Added%29-lightgrey?logo=streamlit&logoColor=white)
-[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
-[![Keras](https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white)](https://keras.io/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![PDM](https://img.shields.io/badge/PDM-Dependency%20Manager-6C47FF)](https://pdm-project.org/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+<div align="center">
+  <h3>Unreserved Railway Demand & Traffic Analytics with Transfer Learning and Interactive Dashboard</h3>
+</div>
+
+<div align="center">
+  <img src="https://img.shields.io/badge/Live%20Demo-TBA-lightgrey?logo=streamlit&logoColor=white" alt="Live Demo TBA">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python"></a>
+  <a href="https://www.tensorflow.org/"><img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white" alt="TensorFlow"></a>
+  <a href="https://keras.io/"><img src="https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white" alt="Keras"></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit"></a>
+  <a href="https://pdm-project.org/"><img src="https://img.shields.io/badge/PDM-Packages-6C47FF" alt="PDM"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
+</div>
 
 <div align="center">
   <img src="https://img.shields.io/badge/Test%20Macro%20F1-0.3420-brightgreen" alt="Best test macro F1">
