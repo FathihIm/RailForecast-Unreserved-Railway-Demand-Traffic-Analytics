@@ -1,0 +1,25 @@
+{
+  "selection_criterion": "Validation Macro F1-Score tertinggi (tie-breaker: Validation Accuracy tertinggi)",
+  "best_model": "HGBR-Ordinal v5 (log1p L1)",
+  "feature_set": "v5_85f",
+  "n_features": 85,
+  "model_type": "ordinal",
+  "model_file": "models/v5/hgbr_ordinal_v5_abs.pkl",
+  "val_acc": 0.4968,
+  "val_macro_f1": 0.4947,
+  "test_acc": 0.4904,
+  "test_macro_f1": 0.4887,
+  "medium_precision_test": 0.3456,
+  "medium_recall_test": 0.3342,
+  "medium_f1_test": 0.3398,
+  "extreme_error_pct_test": 10.05,
+  "within_1_class_pct_test": 89.95,
+  "delta_vs_best_71f_macro_f1": 0.0035,
+  "delta_vs_best_71f_medium_f1": 0.015,
+  "delta_vs_v4_hgb_sj_macro_f1": 0.0003,
+  "ordinal_cutoffs": [
+    2.39695,
+    2.75576
+  ],
+  "macro_f1_multipliers": null
+}

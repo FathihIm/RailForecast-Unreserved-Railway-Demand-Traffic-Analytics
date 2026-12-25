@@ -18,6 +18,7 @@ Fitur adaptif:
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import pickle
@@ -333,6 +334,14 @@ def inject_css() -> None:
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+        .dep-val.compact {
+            font-size: 0.88rem;
+            line-height: 1.25;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            word-break: break-word;
         }
 
         /* Kartu KPI (Batch & Analytics) */
@@ -685,6 +694,13 @@ SKIP_PKL_KEYWORDS = (
     "meta",
 )
 
+SKIP_KERAS_KEYWORDS = (
+    "autoencoder",
+    "dae_",
+    "pretrain",
+    "encoder",
+)
+
 
 def humanize_model_name(stem: str) -> str:
     clean = stem.replace("_", " ").replace("-", " ")
@@ -756,6 +772,19 @@ def load_meta() -> Dict[str, Any]:
 
 
 @st.cache_data(show_spinner=False)
+def load_best_model_info() -> Dict[str, Any]:
+    for p in (MODELS_DIR / "best_model_info.json", BASE_DIR / "best_model_info.json"):
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
+            except Exception as e:
+                st.warning(f"Gagal membaca `{p.name}`: {e}")
+    return {}
+
+
+@st.cache_data(show_spinner=False)
 def discover_artifacts() -> Dict[str, Any]:
     model_files: List[Dict[str, Any]] = []
     scaler_files: List[Path] = []
@@ -783,7 +812,7 @@ def discover_artifacts() -> Dict[str, Any]:
                     "scenario": scen,
                 })
             elif p.suffix.lower() in (".keras", ".h5"):
-                if "autoencoder" in low or "dae_" in low or "pretrain" in low:
+                if any(k in low for k in SKIP_KERAS_KEYWORDS):
                     continue
                 fam, scen = infer_family_and_scenario(p.stem)
                 model_files.append({
@@ -1136,15 +1165,383 @@ def extract_known_categories(meta: Dict[str, Any], data_csvs: List[str]) -> Dict
     }
 
 
-def time_bucket_6h(hour: int) -> Tuple[int, str]:
-    b = int(hour) // 6
-    labels = {
-        0: "00:00 – 05:59 (Dini Hari)",
-        1: "06:00 – 11:59 (Pagi)",
-        2: "12:00 – 17:59 (Siang–Sore)",
-        3: "18:00 – 23:59 (Malam)",
-    }
+DEFAULT_BLOCK_LABELS: Dict[int, str] = {
+    0: "00:00 – 05:59 (Dini Hari)",
+    1: "06:00 – 11:59 (Pagi)",
+    2: "12:00 – 17:59 (Siang–Sore)",
+    3: "18:00 – 23:59 (Malam)",
+}
+
+
+def get_block_labels(meta: Optional[Dict[str, Any]] = None) -> Dict[int, str]:
+    labels = dict(DEFAULT_BLOCK_LABELS)
+    raw = (meta or {}).get("block_labels")
+    if isinstance(raw, dict):
+        for k, v in raw.items():
+            try:
+                labels[int(k)] = str(v)
+            except Exception:
+                continue
+    return labels
+
+
+def time_bucket_6h(hour: int, meta: Optional[Dict[str, Any]] = None) -> Tuple[int, str]:
+    block_hours = int((meta or {}).get("block_hours") or 6)
+    b = int(hour) // max(1, block_hours)
+    labels = get_block_labels(meta)
     return b, labels.get(b, f"Slot {b}")
+
+
+def _is_scalar_value(v: Any) -> bool:
+    return not isinstance(v, (list, dict, tuple, set, np.ndarray))
+
+
+def _coerce_numeric_series(series: pd.Series) -> pd.Series:
+    cleaned = series.map(lambda v: v if _is_scalar_value(v) else np.nan)
+    return pd.to_numeric(cleaned, errors="coerce")
+
+
+def _format_cell_for_display(v: Any) -> Any:
+    if isinstance(v, np.ndarray):
+        v = v.tolist()
+    if isinstance(v, (list, dict, tuple, set)):
+        try:
+            return json.dumps(list(v) if isinstance(v, set) else v, ensure_ascii=False)
+        except Exception:
+            return str(v)
+    return v
+
+
+def prepare_eval_display(eval_df: pd.DataFrame) -> pd.DataFrame:
+    disp = eval_df.copy()
+    for col in disp.columns:
+        if disp[col].dtype == object:
+            has_nested = disp[col].map(lambda v: isinstance(v, (list, dict, tuple, set, np.ndarray))).any()
+            if has_nested:
+                disp[col] = disp[col].map(_format_cell_for_display)
+    return disp
+
+
+def _combine_model_aug_label(row: pd.Series, name_col: str, aug_col: Optional[str]) -> str:
+    base = str(row.get(name_col, "")).strip()
+    if aug_col is None:
+        return base or "—"
+    aug = str(row.get(aug_col, "")).strip()
+    if not aug or aug.lower() in ("nan", "none"):
+        return base or "—"
+    if aug.lower().replace("_", " ") in base.lower().replace("_", " "):
+        return base
+    return f"{base} ({aug})" if base else aug
+
+
+def _infer_family_from_eval_name(name: str) -> str:
+    s = str(name).strip().lower()
+    if "fnn-tl" in s or "fnn_tl" in s or "fnntl" in s or "transfer" in s or s.endswith("_tl"):
+        return "FNN-TL"
+    if "fnn" in s or "keras" in s or "mlp" in s:
+        return "FNN"
+    if "hgb" in s or "hist" in s:
+        return "HGB"
+    if "rf" in s or "forest" in s:
+        return "RF"
+    return "Other"
+
+
+def _infer_scenario_from_eval_aug(aug: str) -> str:
+    s = str(aug).strip().lower()
+    if "smote" in s and "jitter" in s:
+        return "SMOTE + Jitter"
+    if "jitter" in s:
+        return "Jitter 2x"
+    if "smote" in s:
+        return "SMOTE"
+    if "base" in s or "orig" in s or "raw" in s or "none" in s:
+        return "Baseline"
+    return "Default"
+
+
+def pick_eval_f1_col(eval_df: pd.DataFrame, prefer_val: bool = False) -> Optional[str]:
+    if eval_df.empty:
+        return None
+    low_map = {c.lower(): c for c in eval_df.columns}
+    ordered_exact = (
+        ("val_macro_f1", "test_macro_f1") if prefer_val else ("test_macro_f1", "val_macro_f1")
+    )
+    for key in ordered_exact:
+        if key in low_map and _coerce_numeric_series(eval_df[low_map[key]]).notna().any():
+            return low_map[key]
+
+    def _valid_f1_cols(exclude_train_raw: bool) -> List[str]:
+        out = []
+        for c in eval_df.columns:
+            cl = c.lower()
+            if "f1" not in cl or "mult" in cl or "per_class" in cl:
+                continue
+            if exclude_train_raw and (cl.startswith("train") or cl.startswith("raw_")):
+                continue
+            if _coerce_numeric_series(eval_df[c]).notna().any():
+                out.append(c)
+        return out
+
+    cands = _valid_f1_cols(exclude_train_raw=True)
+    if cands:
+        macro_cands = [c for c in cands if "macro" in c.lower()]
+        return macro_cands[0] if macro_cands else cands[0]
+    fallback = _valid_f1_cols(exclude_train_raw=False)
+    return fallback[0] if fallback else None
+
+
+def pick_paired_acc_col(eval_df: pd.DataFrame, f1_col: Optional[str]) -> Optional[str]:
+    if eval_df.empty:
+        return None
+    low_map = {c.lower(): c for c in eval_df.columns}
+    fl = (f1_col or "").lower()
+    if fl.startswith("test"):
+        if "test_acc" in low_map and _coerce_numeric_series(eval_df[low_map["test_acc"]]).notna().any():
+            return low_map["test_acc"]
+        for c in eval_df.columns:
+            cl = c.lower()
+            if "test" in cl and "acc" in cl and not cl.startswith("raw_") and _coerce_numeric_series(eval_df[c]).notna().any():
+                return c
+    elif fl.startswith("val"):
+        if "val_acc" in low_map and _coerce_numeric_series(eval_df[low_map["val_acc"]]).notna().any():
+            return low_map["val_acc"]
+        for c in eval_df.columns:
+            cl = c.lower()
+            if "val" in cl and "acc" in cl and not cl.startswith("raw_") and _coerce_numeric_series(eval_df[c]).notna().any():
+                return c
+    for c in eval_df.columns:
+        cl = c.lower()
+        if "acc" in cl and not cl.startswith("train") and not cl.startswith("raw_") and _coerce_numeric_series(eval_df[c]).notna().any():
+            return c
+    for c in eval_df.columns:
+        if "acc" in c.lower() and _coerce_numeric_series(eval_df[c]).notna().any():
+            return c
+    return None
+
+
+def pick_hero_metrics(
+    eval_df: pd.DataFrame,
+    meta: Dict[str, Any],
+    best_info: Dict[str, Any],
+) -> Dict[str, str]:
+    best_model_label = "—"
+    best_f1_str = "—"
+    best_acc_str = "—"
+    split_tag = ""
+    val_best_note = ""
+
+    if len(eval_df) > 0:
+        name_col = next(
+            (c for c in eval_df.columns if c.lower() in ("model", "name", "model_name", "label", "id")),
+            eval_df.columns[0],
+        )
+        aug_col = next(
+            (c for c in eval_df.columns if c.lower() in ("aug_key", "augmentation", "scenario")),
+            None,
+        )
+        f1_col = pick_eval_f1_col(eval_df, prefer_val=False)
+        acc_col = pick_paired_acc_col(eval_df, f1_col)
+        if f1_col is not None:
+            fl = f1_col.lower()
+            if fl.startswith("test"):
+                split_tag = "Test"
+            elif fl.startswith("val"):
+                split_tag = "Val"
+            tmp_num = _coerce_numeric_series(eval_df[f1_col])
+            if tmp_num.notna().any():
+                idx = tmp_num.idxmax()
+                best_model_label = _combine_model_aug_label(eval_df.loc[idx], name_col, aug_col)
+                best_f1_str = f"{float(tmp_num.loc[idx]):.4f}"
+                if acc_col is not None:
+                    acc_val = _coerce_numeric_series(eval_df[acc_col]).loc[idx]
+                    if pd.notna(acc_val):
+                        av = float(acc_val)
+                        best_acc_str = f"{av * 100:.2f}%" if av <= 1.0 else f"{av:.2f}%"
+
+        val_f1_col = pick_eval_f1_col(eval_df, prefer_val=True)
+        if val_f1_col is not None and val_f1_col != f1_col:
+            v_num = _coerce_numeric_series(eval_df[val_f1_col])
+            if v_num.notna().any():
+                v_idx = v_num.idxmax()
+                v_lbl = _combine_model_aug_label(eval_df.loc[v_idx], name_col, aug_col)
+                if v_lbl != best_model_label:
+                    val_best_note = f"{v_lbl} (Val F1 {float(v_num.loc[v_idx]):.4f})"
+    elif best_info:
+        b_name = str(best_info.get("best_model") or "").strip()
+        b_aug = str(best_info.get("best_aug_key") or best_info.get("best_augmentation") or "").strip()
+        if b_name:
+            best_model_label = f"{b_name} ({b_aug})" if b_aug and b_aug.lower() not in b_name.lower() else b_name
+        if best_info.get("test_macro_f1") is not None:
+            split_tag = "Test"
+            best_f1_str = f"{float(best_info['test_macro_f1']):.4f}"
+            if best_info.get("test_acc") is not None:
+                av = float(best_info["test_acc"])
+                best_acc_str = f"{av * 100:.2f}%" if av <= 1.0 else f"{av:.2f}%"
+        elif best_info.get("val_macro_f1") is not None:
+            split_tag = "Val"
+            best_f1_str = f"{float(best_info['val_macro_f1']):.4f}"
+            if best_info.get("val_acc") is not None:
+                av = float(best_info["val_acc"])
+                best_acc_str = f"{av * 100:.2f}%" if av <= 1.0 else f"{av:.2f}%"
+
+    raw_sum = meta.get("raw_summary") or {}
+    total_rows = (
+        meta.get("raw_rows")
+        or raw_sum.get("rows")
+        or raw_sum.get("n_rows")
+        or raw_sum.get("total_rows")
+        or "—"
+    )
+    total_rows_str = f"{int(total_rows):,}" if isinstance(total_rows, (int, float)) else str(total_rows)
+
+    return {
+        "best_model_label": best_model_label,
+        "best_f1_str": best_f1_str,
+        "best_acc_str": best_acc_str,
+        "split_tag": split_tag,
+        "val_best_note": val_best_note,
+        "total_rows_str": total_rows_str,
+    }
+
+
+def resolve_default_model_idx(
+    model_catalog: List[Dict[str, Any]],
+    best_info: Dict[str, Any],
+    eval_df: pd.DataFrame,
+    meta: Dict[str, Any],
+) -> Tuple[int, str]:
+    if not model_catalog:
+        return 0, ""
+
+    # 1. Prioritas utama: best_model_file dari best_model_info.json
+    best_file = str(best_info.get("best_model_file") or "").strip()
+    if best_file:
+        bf_low = best_file.lower()
+        bf_stem = Path(best_file).stem.lower()
+        for i, m in enumerate(model_catalog):
+            if m["id"].lower() == bf_low or Path(m["id"]).stem.lower() == bf_stem:
+                return i, "best_model_info.json"
+
+    # 2. Prioritas kedua: baris terbaik eval_df berdasarkan val_macro_f1
+    if len(eval_df) > 0:
+        val_f1_col = pick_eval_f1_col(eval_df, prefer_val=True)
+        name_col = next(
+            (c for c in eval_df.columns if c.lower() in ("model", "name", "model_name", "label", "id")),
+            eval_df.columns[0],
+        )
+        aug_col = next(
+            (c for c in eval_df.columns if c.lower() in ("aug_key", "augmentation", "scenario")),
+            None,
+        )
+        if val_f1_col is not None:
+            v_num = _coerce_numeric_series(eval_df[val_f1_col])
+            if v_num.notna().any():
+                tmp = pd.DataFrame({"score": v_num})
+                if "val_logloss" in eval_df.columns:
+                    tmp["ll"] = _coerce_numeric_series(eval_df["val_logloss"]).fillna(np.inf)
+                    best_idx = tmp.dropna(subset=["score"]).sort_values(["score", "ll"], ascending=[False, True]).index[0]
+                else:
+                    best_idx = v_num.idxmax()
+                row = eval_df.loc[best_idx]
+                target_fam = _infer_family_from_eval_name(str(row.get(name_col, "")))
+                target_scen = _infer_scenario_from_eval_aug(str(row.get(aug_col, ""))) if aug_col else ""
+                for i, m in enumerate(model_catalog):
+                    if m["family"] == target_fam and (not target_scen or m["scenario"] == target_scen):
+                        return i, f"{val_f1_col} ({float(v_num.loc[best_idx]):.4f})"
+                for i, m in enumerate(model_catalog):
+                    if m["family"] == target_fam:
+                        return i, f"{val_f1_col} ({target_fam})"
+
+    # 3. Prioritas ketiga: kecocokan multipliers meta["calibration"]["best"]
+    cal = meta.get("calibration")
+    if isinstance(cal, dict) and isinstance(cal.get("best"), dict):
+        best_mult = cal["best"].get("multipliers")
+        if best_mult is not None:
+            matched_ids = [
+                k for k, v in cal.items()
+                if k != "best" and isinstance(v, dict) and v.get("multipliers") == best_mult
+            ]
+            for mid in matched_ids:
+                mid_low = mid.lower()
+                for i, m in enumerate(model_catalog):
+                    if m["id"].lower() == mid_low:
+                        return i, "meta.calibration.best"
+
+    # 4. Fallback indeks pertama
+    return 0, "default katalog"
+
+
+def build_station_catalog_lookup(
+    meta: Dict[str, Any],
+    cats: Dict[str, List[str]],
+) -> Dict[str, Dict[str, Dict[str, List[str]]]]:
+    """Kembalikan struktur bertingkat {city: {railway_line: {from_station: [to_station, ...]}}}."""
+    tree: Dict[str, Dict[str, Dict[str, set]]] = {}
+    catalog = meta.get("station_catalog")
+    if isinstance(catalog, dict):
+        for city_name, line_map in catalog.items():
+            c_str = str(city_name).strip()
+            if not c_str or not isinstance(line_map, dict):
+                continue
+            for ln_name, info in line_map.items():
+                l_str = str(ln_name).strip()
+                if not l_str or not isinstance(info, dict):
+                    continue
+                for pair in info.get("pairs") or []:
+                    if isinstance(pair, (list, tuple)) and len(pair) == 2:
+                        fs, ts = str(pair[0]).strip(), str(pair[1]).strip()
+                        if fs and ts:
+                            tree.setdefault(c_str, {}).setdefault(l_str, {}).setdefault(fs, set()).add(ts)
+
+    if not tree:
+        fallback_city = cats["City"][0] if cats["City"] else "Mumbai"
+        exact_3, _, _ = build_route_lookup(meta)
+        for k3 in exact_3.keys():
+            parts = k3.split("||")
+            if len(parts) == 3:
+                ln, fs, ts = parts
+                tree.setdefault(fallback_city, {}).setdefault(ln, {}).setdefault(fs, set()).add(ts)
+
+    if not tree:
+        for c_str in cats["City"]:
+            for l_str in cats["Railway_Line"]:
+                for fs in cats["From_Station"]:
+                    tos = [t for t in cats["To_Station"] if t != fs] or cats["To_Station"]
+                    tree.setdefault(c_str, {}).setdefault(l_str, {}).setdefault(fs, set()).update(tos)
+
+    return {
+        c: {
+            ln: {fs: sorted(tos) for fs, tos in sorted(from_map.items())}
+            for ln, from_map in sorted(line_map.items())
+        }
+        for c, line_map in sorted(tree.items())
+    }
+
+
+def get_valid_route_samples(
+    catalog_lookup: Dict[str, Dict[str, Dict[str, List[str]]]],
+    cats: Dict[str, List[str]],
+) -> Tuple[Dict[str, str], Dict[str, str]]:
+    flat: List[Dict[str, str]] = []
+    for city, lines_d in catalog_lookup.items():
+        for ln, from_d in lines_d.items():
+            for fs, tos in from_d.items():
+                for ts in tos:
+                    flat.append({
+                        "City": city,
+                        "Railway_Line": ln,
+                        "From_Station": fs,
+                        "To_Station": ts,
+                    })
+    if not flat:
+        f_city = cats["City"][0]
+        f_line = cats["Railway_Line"][0]
+        f_from = cats["From_Station"][0]
+        f_to = cats["To_Station"][min(1, len(cats["To_Station"]) - 1)]
+        row = {"City": f_city, "Railway_Line": f_line, "From_Station": f_from, "To_Station": f_to}
+        return row, dict(row)
+    return flat[0], flat[-1]
 
 
 def _parse_hour(val: Any) -> int:
@@ -1478,36 +1875,24 @@ def main() -> None:
     inject_css()
 
     meta = load_meta()
+    best_info = load_best_model_info()
     artifacts = discover_artifacts()
     class_names = get_class_names(meta)
     model_catalog = artifacts["models"]
     scaler = load_scaler_bundle(tuple(artifacts["scalers"]))
     eval_df = load_eval_table(tuple(artifacts["eval_files"]), json.dumps(meta))
 
-    best_model_label = "—"
-    best_f1_str = "—"
-    best_acc_str = "—"
-    if len(eval_df) > 0:
-        f1_col = next(
-            (c for c in eval_df.columns if "f1" in c.lower() and "cal" in c.lower()),
-            next((c for c in eval_df.columns if "macro_f1" in c.lower() or "macro f1" in c.lower() or "f1" in c.lower()), None),
-        )
-        acc_col = next((c for c in eval_df.columns if "acc" in c.lower()), None)
-        name_col = next((c for c in eval_df.columns if c.lower() in ("model", "name", "model_name", "scenario", "id")), eval_df.columns[0])
-        if f1_col is not None:
-            tmp_num = pd.to_numeric(eval_df[f1_col], errors="coerce")
-            if tmp_num.notna().any():
-                idx = tmp_num.idxmax()
-                best_model_label = str(eval_df.loc[idx, name_col])
-                best_f1_str = f"{float(tmp_num.loc[idx]):.4f}"
-                if acc_col is not None:
-                    acc_val = pd.to_numeric(eval_df.loc[idx, acc_col], errors="coerce")
-                    if pd.notna(acc_val):
-                        best_acc_str = f"{float(acc_val) * 100:.2f}%" if float(acc_val) <= 1.0 else f"{float(acc_val):.2f}%"
+    hero_metrics = pick_hero_metrics(eval_df, meta, best_info)
+    best_model_label = hero_metrics["best_model_label"]
+    best_f1_str = hero_metrics["best_f1_str"]
+    best_acc_str = hero_metrics["best_acc_str"]
+    split_tag = hero_metrics["split_tag"]
+    val_best_note = hero_metrics["val_best_note"]
+    total_rows_str = hero_metrics["total_rows_str"]
 
-    raw_sum = meta.get("raw_summary") or {}
-    total_rows = raw_sum.get("rows") or raw_sum.get("n_rows") or raw_sum.get("total_rows") or "—"
-    total_rows_str = f"{int(total_rows):,}" if isinstance(total_rows, (int, float)) else str(total_rows)
+    f1_card_label = f"Best Macro F1 ({split_tag})" if split_tag else "Best Macro F1"
+    acc_card_label = f"Best Accuracy ({split_tag})" if split_tag else "Best Accuracy"
+    model_card_label = f"Best Model ({split_tag})" if split_tag else "Best Model"
 
     n_features = len(meta.get("features") or meta.get("feature_names") or [])
     n_features_str = str(n_features) if n_features else "—"
@@ -1553,18 +1938,19 @@ def main() -> None:
         selected_model_info: Optional[Dict[str, Any]] = None
         if model_catalog:
             options = [f"{m['label']}  [{m['ext'].lstrip('.')}]" for m in model_catalog]
-            default_idx = next(
-                (i for i, m in enumerate(model_catalog) if m["family"] == "FNN-TL"),
-                0,
-            )
+            default_idx, default_reason = resolve_default_model_idx(model_catalog, best_info, eval_df, meta)
             chosen_opt = st.selectbox(
                 "Pilih model terlatih dari `models/`:",
                 options=options,
                 index=default_idx,
                 label_visibility="collapsed",
             )
-            selected_model_info = model_catalog[options.index(chosen_opt)]
-            st.caption(f"File: `{selected_model_info['id']}` • {selected_model_info['family']} / {selected_model_info['scenario']}")
+            selected_idx = options.index(chosen_opt)
+            selected_model_info = model_catalog[selected_idx]
+            cap = f"File: `{selected_model_info['id']}` • {selected_model_info['family']} / {selected_model_info['scenario']}"
+            if selected_idx == default_idx and default_reason:
+                cap += f" • Default: {default_reason}"
+            st.caption(cap)
         else:
             st.warning("Belum ada file model (`.pkl` / `.keras`) di folder `models/`.")
 
@@ -1625,22 +2011,23 @@ def main() -> None:
               <div class="dep-val">{n_features_str} Fitur</div>
             </div>
             <div class="dep-cell" style="--accent:{TOQ['yellow']};">
-              <div class="dep-label">Best Macro F1</div>
-              <div class="dep-val">{best_f1_str}</div>
+              <div class="dep-label">{html.escape(f1_card_label)}</div>
+              <div class="dep-val">{html.escape(best_f1_str)}</div>
             </div>
             <div class="dep-cell" style="--accent:{TOQ['green']};">
-              <div class="dep-label">Best Accuracy</div>
-              <div class="dep-val">{best_acc_str}</div>
+              <div class="dep-label">{html.escape(acc_card_label)}</div>
+              <div class="dep-val">{html.escape(best_acc_str)}</div>
             </div>
             <div class="dep-cell" style="--accent:{TOQ['pink']};">
               <div class="dep-label">Total Baris Raw</div>
-              <div class="dep-val">{total_rows_str}</div>
+              <div class="dep-val">{html.escape(total_rows_str)}</div>
             </div>
             <div class="dep-cell" style="--accent:{TOQ['violet']};">
-              <div class="dep-label">Best Model</div>
-              <div class="dep-val" style="font-size:0.95rem;">{best_model_label[:22]}</div>
+              <div class="dep-label">{html.escape(model_card_label)}</div>
+              <div class="dep-val compact">{html.escape(best_model_label)}</div>
             </div>
           </div>
+          {f'<div style="margin-top:0.55rem;font-size:0.78rem;color:#475569;">Model seleksi validasi (default inferensi): <strong>{html.escape(val_best_note)}</strong></div>' if val_best_note else ''}
         </div>
         """,
         unsafe_allow_html=True,
@@ -1653,6 +2040,7 @@ def main() -> None:
         )
 
     cats = extract_known_categories(meta, artifacts["data_csvs"])
+    catalog_lookup = build_station_catalog_lookup(meta, cats)
 
     tab_single, tab_batch, tab_eval, tab_analytics = st.tabs([
         "🎫 Prediksi Satuan",
@@ -1663,22 +2051,34 @@ def main() -> None:
 
     with tab_single:
         st.subheader("Simulasi Prediksi Kepadatan Rute (Satuan)")
-        st.caption("Masukkan rincian tiket & jadwal rute; sistem otomatis membentuk fitur slot 6 jam dan mencocokkannya ke profil historis rute train-only.")
+        st.caption("Pilih rute secara berjenjang (`City → Railway Line → From → To`) agar selalu cocok dengan profil historis train-only, lalu lengkapi jadwal & tiket.")
+
+        st.markdown("**📍 Rute & Lini (Filter Berjenjang)**")
+        rc1, rc2, rc3, rc4 = st.columns(4)
+        city_opts = list(catalog_lookup.keys()) or cats["City"]
+        with rc1:
+            city = st.selectbox("City", city_opts, index=0, key="single_city")
+        line_map = catalog_lookup.get(city, {})
+        line_opts = list(line_map.keys()) or cats["Railway_Line"]
+        with rc2:
+            railway_line = st.selectbox("Railway Line", line_opts, index=0, key="single_line")
+        from_map = line_map.get(railway_line, {})
+        from_opts = list(from_map.keys()) or cats["From_Station"]
+        with rc3:
+            from_station = st.selectbox("From Station", from_opts, index=0, key="single_from")
+        to_opts = from_map.get(from_station) or [t for t in cats["To_Station"] if t != from_station] or cats["To_Station"]
+        with rc4:
+            to_station = st.selectbox("To Station", to_opts, index=0, key="single_to")
+        st.caption(f"Rute aktif: **`{city} • {railway_line} • {from_station} → {to_station}`** ({len(to_opts)} tujuan valid dari `{from_station}`)")
 
         with st.form("single_predict_form"):
-            c1, c2, c3 = st.columns(3)
-            with c1:
-                st.markdown("**📍 Rute & Lini**")
-                from_station = st.selectbox("From Station", cats["From_Station"], index=0)
-                to_station = st.selectbox("To Station", cats["To_Station"], index=1 if len(cats["To_Station"]) > 1 else 0)
-                railway_line = st.selectbox("Railway Line", cats["Railway_Line"], index=0)
-                city = st.selectbox("City", cats["City"], index=0)
+            c2, c3 = st.columns(2)
             with c2:
                 st.markdown("**🕒 Jadwal Perjalanan**")
                 travel_date = st.date_input("Date", value=date(2026, 12, 25))
                 travel_time = st.time_input("Time", value=dt_time(8, 30))
-                b_idx, b_lbl = time_bucket_6h(travel_time.hour)
-                st.info(f"Slot 6 Jam otomatis: **Bucket {b_idx}** ({b_lbl})")
+                b_idx, b_lbl = time_bucket_6h(travel_time.hour, meta)
+                st.info(f"Slot {int(meta.get('block_hours') or 6)} Jam otomatis: **Bucket {b_idx}** ({b_lbl})")
             with c3:
                 st.markdown("**🎟️ Transaksi & Tiket**")
                 ticket_type = st.selectbox("Ticket Type", cats["Ticket_Type"], index=0)
@@ -1738,9 +2138,10 @@ def main() -> None:
                             f"Profil rute memakai fallback `{from_station}||{to_station}`."
                         )
                     else:
+                        n_prof = len(meta.get("profile_columns") or []) or 15
                         st.warning(
                             f"Kombinasi `{railway_line} • {from_station} → {to_station}` tidak ada di `route_profiles` latih; "
-                            f"15 fitur `Hist_*` memakai `global_profile_fallback`."
+                            f"{n_prof} fitur profil historis memakai `global_profile_fallback`."
                         )
                     if missing_feats:
                         with st.expander(f"ℹ️ {len(missing_feats)} fitur dari `meta.json` tidak ada di input langsung (diisi 0 / default)"):
@@ -1751,7 +2152,7 @@ def main() -> None:
                     with col_sig:
                         st.markdown(render_signal_svg(pred_label), unsafe_allow_html=True)
                     with col_pass:
-                        _, b_lbl = time_bucket_6h(travel_time.hour)
+                        _, b_lbl = time_bucket_6h(travel_time.hour, meta)
                         st.markdown(
                             render_rainbow_pass_html(
                                 from_station=from_station,
@@ -1841,6 +2242,7 @@ def main() -> None:
         st.subheader("Prediksi Massal via Unggahan CSV")
         st.caption("Unggah file transaksi berformat `Uts_Data.csv` (13 kolom fitur; `Booking_ID` opsional) untuk mendapatkan prediksi batch & laporan unduhan.")
 
+        sample_r1, sample_r2 = get_valid_route_samples(catalog_lookup, cats)
         sample_df = pd.DataFrame([
             {
                 "Booking_ID": "BKG-0001",
@@ -1850,13 +2252,13 @@ def main() -> None:
                 "Time": "08:15",
                 "Ticket_Type": cats["Ticket_Type"][0],
                 "Booking_Mode": cats["Booking_Mode"][0],
-                "From_Station": cats["From_Station"][0],
-                "To_Station": cats["To_Station"][min(1, len(cats["To_Station"]) - 1)],
+                "From_Station": sample_r1["From_Station"],
+                "To_Station": sample_r1["To_Station"],
                 "Passengers": 2,
                 "Total_Fare": 150.0,
                 "Payment_Type": cats["Payment_Type"][0],
-                "Railway_Line": cats["Railway_Line"][0],
-                "City": cats["City"][0],
+                "Railway_Line": sample_r1["Railway_Line"],
+                "City": sample_r1["City"],
             },
             {
                 "Booking_ID": "BKG-0002",
@@ -1866,13 +2268,13 @@ def main() -> None:
                 "Time": "18:40",
                 "Ticket_Type": cats["Ticket_Type"][-1],
                 "Booking_Mode": cats["Booking_Mode"][-1],
-                "From_Station": cats["From_Station"][-1],
-                "To_Station": cats["To_Station"][0],
+                "From_Station": sample_r2["From_Station"],
+                "To_Station": sample_r2["To_Station"],
                 "Passengers": 5,
                 "Total_Fare": 420.0,
                 "Payment_Type": cats["Payment_Type"][-1],
-                "Railway_Line": cats["Railway_Line"][-1],
-                "City": cats["City"][-1],
+                "Railway_Line": sample_r2["Railway_Line"],
+                "City": sample_r2["City"],
             },
         ])
         st.download_button(
@@ -1948,7 +2350,16 @@ def main() -> None:
                                 st.plotly_chart(fig_d, use_container_width=True, theme=None)
                             with c_right:
                                 if "From_Station" in res_df.columns and "To_Station" in res_df.columns:
-                                    res_df["_Route"] = res_df["From_Station"].astype(str) + " → " + res_df["To_Station"].astype(str)
+                                    if "Railway_Line" in res_df.columns:
+                                        res_df["_Route"] = (
+                                            res_df["Railway_Line"].astype(str)
+                                            + " | "
+                                            + res_df["From_Station"].astype(str)
+                                            + " → "
+                                            + res_df["To_Station"].astype(str)
+                                        )
+                                    else:
+                                        res_df["_Route"] = res_df["From_Station"].astype(str) + " → " + res_df["To_Station"].astype(str)
                                     top_r = (
                                         res_df[res_df["Predicted_Demand"].isin(["High", "Tinggi"])]["_Route"]
                                         .value_counts().head(10).reset_index()
@@ -1979,33 +2390,51 @@ def main() -> None:
     with tab_eval:
         st.subheader("Perbandingan Evaluasi Model & Grafik Uji")
         if len(eval_df) > 0:
-            st.dataframe(eval_df, use_container_width=True, hide_index=True)
+            st.dataframe(prepare_eval_display(eval_df), use_container_width=True, hide_index=True)
             label_col = next(
                 (c for c in eval_df.columns if c.lower() in ("model", "name", "model_name", "label", "id")),
                 eval_df.columns[0],
             )
+            aug_col = next(
+                (c for c in eval_df.columns if c.lower() in ("aug_key", "augmentation", "scenario")),
+                None,
+            )
             metric_candidates = [
                 c for c in eval_df.columns
                 if any(k in c.lower() for k in ("acc", "f1", "precision", "recall", "roc", "auc"))
-                and pd.to_numeric(eval_df[c], errors="coerce").notna().any()
+                and "mult" not in c.lower()
+                and "per_class" not in c.lower()
+                and _coerce_numeric_series(eval_df[c]).notna().any()
             ]
             if metric_candidates:
+                default_metrics = [
+                    c for c in ("val_macro_f1", "test_macro_f1", "test_acc")
+                    if c in metric_candidates
+                ]
+                if not default_metrics:
+                    default_metrics = metric_candidates[: min(3, len(metric_candidates))]
                 selected_metrics = st.multiselect(
                     "Pilih metrik untuk dibandingkan:",
                     options=metric_candidates,
-                    default=metric_candidates[: min(3, len(metric_candidates))],
+                    default=default_metrics,
                 )
                 if selected_metrics:
-                    melted = eval_df[[label_col] + selected_metrics].copy()
+                    plot_df = eval_df.copy()
+                    x_col = "_ModelScenario"
+                    plot_df[x_col] = plot_df.apply(
+                        lambda r: _combine_model_aug_label(r, label_col, aug_col),
+                        axis=1,
+                    )
+                    melted = plot_df[[x_col] + selected_metrics].copy()
                     for mc in selected_metrics:
-                        melted[mc] = pd.to_numeric(melted[mc], errors="coerce")
-                    melted = melted.melt(id_vars=[label_col], var_name="Metrik", value_name="Skor")
+                        melted[mc] = _coerce_numeric_series(melted[mc])
+                    melted = melted.melt(id_vars=[x_col], var_name="Metrik", value_name="Skor")
                     fig_m = px.bar(
-                        melted, x=label_col, y="Skor", color="Metrik",
+                        melted, x=x_col, y="Skor", color="Metrik",
                         barmode="group", color_discrete_sequence=RAINBOW_SEQ,
                     )
-                    fig_m.update_xaxes(tickangle=-25)
-                    plotly_light_layout(fig_m, title="Perbandingan Metrik Evaluasi Antar Model / Skenario", height=400)
+                    fig_m.update_xaxes(title="Model (Skenario)", tickangle=-28)
+                    plotly_light_layout(fig_m, title="Perbandingan Metrik Evaluasi Antar Model & Skenario", height=420)
                     st.plotly_chart(fig_m, use_container_width=True, theme=None)
         else:
             st.info(
@@ -2045,6 +2474,18 @@ def main() -> None:
             st.caption(f"Sumber analitik utama: **`{Path(agg_path).name}`** ({len(agg_df):,} baris, {len(agg_df.columns)} kolom)")
 
             f_df = agg_df.copy()
+            demand_col: Optional[str] = None
+            if "Demand_Label" in f_df.columns:
+                demand_col = "Demand_Label"
+            elif "Demand_Class" in f_df.columns:
+                dc_num = pd.to_numeric(f_df["Demand_Class"], errors="coerce")
+                if dc_num.notna().all() and len(f_df) > 0:
+                    idx_map = {i: lbl for i, lbl in enumerate(class_names)}
+                    f_df["_Demand_Label"] = dc_num.astype(int).map(lambda x: idx_map.get(x, str(x)))
+                    demand_col = "_Demand_Label"
+                else:
+                    demand_col = "Demand_Class"
+
             f_cols = st.columns(3)
             with f_cols[0]:
                 if "Railway_Line" in f_df.columns:
@@ -2053,11 +2494,13 @@ def main() -> None:
                     if sel_l:
                         f_df = f_df[f_df["Railway_Line"].astype(str).isin(sel_l)]
             with f_cols[1]:
-                if "Demand_Class" in f_df.columns:
-                    all_c = sorted(f_df["Demand_Class"].dropna().astype(str).unique().tolist())
+                if demand_col is not None:
+                    preferred_order = [lbl for lbl in class_names if lbl in set(f_df[demand_col].dropna().astype(str))]
+                    extra_c = sorted(set(f_df[demand_col].dropna().astype(str)) - set(preferred_order))
+                    all_c = preferred_order + extra_c
                     sel_c = st.multiselect("Filter Demand Class", all_c, default=[])
                     if sel_c:
-                        f_df = f_df[f_df["Demand_Class"].astype(str).isin(sel_c)]
+                        f_df = f_df[f_df[demand_col].astype(str).isin(sel_c)]
             with f_cols[2]:
                 if "City" in f_df.columns:
                     all_ct = sorted(f_df["City"].dropna().astype(str).unique().tolist())
@@ -2065,21 +2508,35 @@ def main() -> None:
                     if sel_ct:
                         f_df = f_df[f_df["City"].astype(str).isin(sel_ct)]
 
-            pax_col = next((c for c in ("Passengers", "Total_Passengers", "passenger_count", "total_passengers") if c in f_df.columns), None)
-            fare_col = next((c for c in ("Total_Fare", "Avg_Fare", "total_fare") if c in f_df.columns), None)
+            pax_col = next((c for c in ("Total_Passengers", "Passengers", "passenger_count", "total_passengers") if c in f_df.columns), None)
+            rev_col = next((c for c in ("Total_Revenue", "Revenue", "total_revenue") if c in f_df.columns), None)
+            fare_col = rev_col or next((c for c in ("Total_Fare", "Avg_Fare", "total_fare") if c in f_df.columns), None)
 
             ak1, ak2, ak3, ak4 = st.columns(4)
             with ak1:
                 st.markdown(f'<div class="kpi-card" style="--accent:{TOQ["blue"]};"><div class="kpi-lbl">Total Record</div><div class="kpi-num">{len(f_df):,}</div><div class="kpi-note">Setelah filter</div></div>', unsafe_allow_html=True)
             with ak2:
-                pv = f"{pd.to_numeric(f_df[pax_col], errors='coerce').sum():,.0f}" if pax_col else "—"
+                total_pax_num = pd.to_numeric(f_df[pax_col], errors="coerce").sum() if pax_col else np.nan
+                pv = f"{total_pax_num:,.0f}" if pax_col else "—"
                 st.markdown(f'<div class="kpi-card" style="--accent:{TOQ["green"]};"><div class="kpi-lbl">Total Penumpang</div><div class="kpi-num">{pv}</div><div class="kpi-note">{pax_col or "Kolom tidak ada"}</div></div>', unsafe_allow_html=True)
             with ak3:
-                fv = f"{pd.to_numeric(f_df[fare_col], errors='coerce').mean():,.1f}" if fare_col else "—"
-                st.markdown(f'<div class="kpi-card" style="--accent:{TOQ["yellow"]};"><div class="kpi-lbl">Rata-rata Tarif</div><div class="kpi-num">{fv}</div><div class="kpi-note">{fare_col or "Kolom tidak ada"}</div></div>', unsafe_allow_html=True)
+                if rev_col:
+                    rev_series = pd.to_numeric(f_df[rev_col], errors="coerce")
+                    fv = f"{rev_series.mean():,.1f}" if len(f_df) > 0 else "—"
+                    if pax_col and total_pax_num > 0:
+                        avg_fare_pax = rev_series.sum() / total_pax_num
+                        rev_note = f"Tarif rata-rata: {avg_fare_pax:,.2f} / pnp"
+                    else:
+                        rev_note = rev_col
+                    rev_lbl = "Rata-rata Revenue / Slot"
+                else:
+                    fv = f"{pd.to_numeric(f_df[fare_col], errors='coerce').mean():,.1f}" if fare_col and len(f_df) > 0 else "—"
+                    rev_note = fare_col or "Kolom tidak ada"
+                    rev_lbl = "Rata-rata Tarif"
+                st.markdown(f'<div class="kpi-card" style="--accent:{TOQ["yellow"]};"><div class="kpi-lbl">{rev_lbl}</div><div class="kpi-num">{fv}</div><div class="kpi-note">{rev_note}</div></div>', unsafe_allow_html=True)
             with ak4:
-                if "Demand_Class" in f_df.columns and len(f_df) > 0:
-                    hs = (f_df["Demand_Class"].astype(str).str.lower().isin(["high", "tinggi"]).mean()) * 100.0
+                if demand_col is not None and len(f_df) > 0:
+                    hs = (f_df[demand_col].astype(str).str.lower().isin(["high", "tinggi"]).mean()) * 100.0
                     hs_str = f"{hs:.1f}%"
                 else:
                     hs_str = "—"
@@ -2087,37 +2544,77 @@ def main() -> None:
 
             gc1, gc2 = st.columns(2)
             with gc1:
-                if "Demand_Class" in f_df.columns:
-                    dc = f_df["Demand_Class"].value_counts().reset_index()
+                if demand_col is not None:
+                    dc = f_df[demand_col].value_counts().reset_index()
                     dc.columns = ["Demand_Class", "Count"]
                     fig_dc = px.pie(
                         dc, values="Count", names="Demand_Class", hole=0.52,
                         color="Demand_Class", color_discrete_map=CLASS_COLOR_MAP,
+                        category_orders={"Demand_Class": class_names},
                     )
                     plotly_light_layout(fig_dc, title="Komposisi Kelas Kepadatan", height=340)
                     st.plotly_chart(fig_dc, use_container_width=True, theme=None)
             with gc2:
-                slot_col = next((c for c in ("Time_Bucket", "Bucket_6h", "Slot_6h", "Hour", "hour") if c in f_df.columns), None)
+                slot_col = next((c for c in ("Time_Block", "Time_Bucket", "Bucket_6h", "Slot_6h", "Hour", "hour") if c in f_df.columns), None)
                 if slot_col and pax_col:
                     ts = f_df.groupby(slot_col, as_index=False)[pax_col].sum()
-                    fig_ts = px.bar(ts, x=slot_col, y=pax_col, color_discrete_sequence=[TOQ["blue"]], text_auto=".2s")
-                    plotly_light_layout(fig_ts, title=f"Volume Penumpang per {slot_col}", height=340)
+                    ts_num = pd.to_numeric(ts[slot_col], errors="coerce")
+                    block_labels = get_block_labels(meta)
+                    if slot_col in ("Time_Block", "Time_Bucket", "Bucket_6h", "Slot_6h") and ts_num.notna().all():
+                        ts["_blk"] = ts_num.astype(int)
+                        ts = ts.sort_values("_blk")
+                        ts["_slot_lbl"] = ts["_blk"].map(lambda b: block_labels.get(b, f"Slot {b}"))
+                        ordered_slots = ts["_slot_lbl"].tolist()
+                        fig_ts = px.bar(
+                            ts, x="_slot_lbl", y=pax_col,
+                            color_discrete_sequence=[TOQ["blue"]], text_auto=".2s",
+                            category_orders={"_slot_lbl": ordered_slots},
+                        )
+                        fig_ts.update_xaxes(title="Slot Waktu", categoryorder="array", categoryarray=ordered_slots)
+                        plotly_light_layout(fig_ts, title="Volume Penumpang per Slot Waktu", height=340)
+                    else:
+                        if ts_num.notna().all():
+                            ts[slot_col] = ts_num
+                            ts = ts.sort_values(slot_col)
+                        fig_ts = px.bar(ts, x=slot_col, y=pax_col, color_discrete_sequence=[TOQ["blue"]], text_auto=".2s")
+                        plotly_light_layout(fig_ts, title=f"Volume Penumpang per {slot_col}", height=340)
                     st.plotly_chart(fig_ts, use_container_width=True, theme=None)
 
             gc3, gc4 = st.columns(2)
             with gc3:
                 if "From_Station" in f_df.columns and "To_Station" in f_df.columns and pax_col:
                     tmp = f_df.copy()
-                    tmp["Route"] = tmp["From_Station"].astype(str) + " → " + tmp["To_Station"].astype(str)
+                    if "Railway_Line" in tmp.columns:
+                        tmp["Route"] = (
+                            tmp["Railway_Line"].astype(str)
+                            + " | "
+                            + tmp["From_Station"].astype(str)
+                            + " → "
+                            + tmp["To_Station"].astype(str)
+                        )
+                    else:
+                        tmp["Route"] = tmp["From_Station"].astype(str) + " → " + tmp["To_Station"].astype(str)
                     top_routes = tmp.groupby("Route", as_index=False)[pax_col].sum().sort_values(pax_col, ascending=False).head(12)
                     fig_rt = px.bar(top_routes.sort_values(pax_col), x=pax_col, y="Route", orientation="h", color_discrete_sequence=[TOQ["pink"]])
                     plotly_light_layout(fig_rt, title="Top 12 Rute Berdasarkan Total Penumpang", height=360)
                     st.plotly_chart(fig_rt, use_container_width=True, theme=None)
             with gc4:
-                time_axis = next((c for c in ("Date", "Month", "Week") if c in f_df.columns), None)
+                time_axis = next((c for c in ("Date", "Month", "MonthNum", "Week") if c in f_df.columns), None)
                 if time_axis and pax_col:
-                    tr = f_df.groupby(time_axis, as_index=False)[pax_col].sum().sort_values(time_axis)
-                    fig_tr = px.line(tr, x=time_axis, y=pax_col, markers=True, color_discrete_sequence=[TOQ["orange"]])
+                    if time_axis == "Date":
+                        tmp_tr = f_df.copy()
+                        tmp_tr["_dt"] = pd.to_datetime(tmp_tr["Date"], errors="coerce")
+                        tmp_tr = tmp_tr.dropna(subset=["_dt"])
+                        tr = tmp_tr.groupby("_dt", as_index=False)[pax_col].sum().sort_values("_dt")
+                        fig_tr = px.line(tr, x="_dt", y=pax_col, markers=True, color_discrete_sequence=[TOQ["orange"]])
+                        fig_tr.update_xaxes(title="Date")
+                    else:
+                        tmp_tr = f_df.copy()
+                        num_ax = pd.to_numeric(tmp_tr[time_axis], errors="coerce")
+                        if num_ax.notna().all():
+                            tmp_tr[time_axis] = num_ax
+                        tr = tmp_tr.groupby(time_axis, as_index=False)[pax_col].sum().sort_values(time_axis)
+                        fig_tr = px.line(tr, x=time_axis, y=pax_col, markers=True, color_discrete_sequence=[TOQ["orange"]])
                     plotly_light_layout(fig_tr, title=f"Tren Penumpang Berdasarkan {time_axis}", height=360)
                     st.plotly_chart(fig_tr, use_container_width=True, theme=None)
 

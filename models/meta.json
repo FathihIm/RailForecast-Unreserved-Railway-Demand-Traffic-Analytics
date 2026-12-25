@@ -1724,6 +1724,99 @@
     69,
     70
   ],
+  "calibration": {
+    "rf_Baseline.pkl": {
+      "multipliers": [
+        1.0,
+        1.35,
+        1.06
+      ]
+    },
+    "hgb_Baseline.pkl": {
+      "multipliers": [
+        1.0,
+        1.35,
+        1.04
+      ]
+    },
+    "fnn_Baseline.keras": {
+      "multipliers": [
+        1.0,
+        1.375,
+        1.08
+      ]
+    },
+    "fnn_tl_Baseline.keras": {
+      "multipliers": [
+        1.0,
+        1.35,
+        1.04
+      ]
+    },
+    "rf_SMOTE.pkl": {
+      "multipliers": [
+        1.0,
+        1.175,
+        0.94
+      ]
+    },
+    "hgb_SMOTE.pkl": {
+      "multipliers": [
+        1.0,
+        1.225,
+        0.98
+      ]
+    },
+    "fnn_SMOTE.keras": {
+      "multipliers": [
+        1.0,
+        1.175,
+        0.98
+      ]
+    },
+    "fnn_tl_SMOTE.keras": {
+      "multipliers": [
+        1.0,
+        1.175,
+        0.96
+      ]
+    },
+    "rf_SMOTE_Jitter.pkl": {
+      "multipliers": [
+        1.0,
+        1.2,
+        0.98
+      ]
+    },
+    "hgb_SMOTE_Jitter.pkl": {
+      "multipliers": [
+        1.0,
+        1.225,
+        0.98
+      ]
+    },
+    "fnn_SMOTE_Jitter.keras": {
+      "multipliers": [
+        1.0,
+        1.175,
+        0.96
+      ]
+    },
+    "fnn_tl_SMOTE_Jitter.keras": {
+      "multipliers": [
+        1.0,
+        1.175,
+        0.98
+      ]
+    },
+    "best": {
+      "multipliers": [
+        1.0,
+        1.35,
+        1.06
+      ]
+    }
+  },
   "class_names": [
     "Low",
     "Medium",
@@ -2247,5 +2340,8 @@
     "min_pax_per_slot": 0,
     "max_pax_per_slot": 72,
     "avg_pax_per_hour_line": 51.26
-  }
+  },
+  "v5_enabled": true,
+  "v5_artifacts_dir": "models/v5",
+  "v5_feature_count": 85
 }

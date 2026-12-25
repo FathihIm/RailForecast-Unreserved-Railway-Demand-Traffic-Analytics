@@ -1,0 +1,1156 @@
+[
+  {
+    "model": "Random Forest",
+    "aug_key": "Baseline",
+    "augmentation": "Baseline (Tanpa Aug)",
+    "n_train": 85964,
+    "fit_sec": 50.78,
+    "train_acc": 0.4933,
+    "raw_train_acc_fit": 0.5292,
+    "val_acc": 0.4969,
+    "val_macro_f1": 0.493,
+    "val_logloss": 0.9462,
+    "test_acc": 0.4891,
+    "test_precision_macro": 0.4886,
+    "test_recall_macro": 0.4849,
+    "test_macro_f1": 0.4852,
+    "test_weighted_f1": 0.4873,
+    "test_logloss": 0.9463,
+    "raw_val_acc": 0.5321,
+    "raw_val_macro_f1": 0.422,
+    "raw_test_acc": 0.5315,
+    "raw_test_macro_f1": 0.4219,
+    "macro_f1_multipliers": [
+      1.0,
+      1.35,
+      1.06
+    ],
+    "train_raw_cal_f1": 0.4912,
+    "per_class_recall_test": {
+      "Low": 0.558,
+      "Medium": 0.309,
+      "High": 0.5877
+    },
+    "per_class_f1_test": {
+      "Low": 0.5178,
+      "Medium": 0.3248,
+      "High": 0.6129
+    },
+    "pred_dist_pct_test": {
+      "Low": 42.27,
+      "Medium": 28.45,
+      "High": 29.28
+    },
+    "confusion_matrix_test": [
+      [
+        5485,
+        3383,
+        961
+      ],
+      [
+        3981,
+        2616,
+        1868
+      ],
+      [
+        1889,
+        1644,
+        5037
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8579,
+        5,
+        1245
+      ],
+      [
+        6074,
+        8,
+        2383
+      ],
+      [
+        2864,
+        14,
+        5692
+      ]
+    ],
+    "per_class_precision_test": {
+      "Low": 0.483,
+      "Medium": 0.3423,
+      "High": 0.6404
+    },
+    "extreme_error_pct_test": 10.61,
+    "within_1_class_pct_test": 89.39,
+    "calibration_method": "5Fold_OOF_Train_MacroF1",
+    "n_iter_actual": null,
+    "epochs_run": null,
+    "ae_final_val_mse": null,
+    "overfit_gap_pct": -0.36,
+    "feature_set": "app_71f",
+    "n_features": 71,
+    "model_type": "multiclass_calibrated",
+    "model_file": "models/rf_Baseline.pkl",
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null
+  },
+  {
+    "model": "HGBR-Ordinal (log1p sq)",
+    "feature_set": "ord_71f",
+    "n_features": 71,
+    "model_type": "ordinal",
+    "model_file": "models/v5/hgbr_ordinal_71_sq.pkl",
+    "n_train": 85964,
+    "fit_sec": 31.39,
+    "train_acc": 0.4886,
+    "val_acc": 0.4923,
+    "val_macro_f1": 0.4881,
+    "val_logloss": null,
+    "test_acc": 0.4922,
+    "test_precision_macro": 0.5003,
+    "test_recall_macro": 0.4858,
+    "test_macro_f1": 0.4881,
+    "test_weighted_f1": 0.4912,
+    "test_logloss": null,
+    "raw_val_acc": 0.4895,
+    "raw_val_macro_f1": 0.4805,
+    "raw_test_acc": 0.4903,
+    "raw_test_macro_f1": 0.4816,
+    "ordinal_cutoffs": [
+      2.28901,
+      2.6929
+    ],
+    "raw_cutoffs": [
+      2.30259,
+      2.77259
+    ],
+    "train_raw_cal_f1": 0.4907,
+    "overfit_gap_pct": -0.37,
+    "per_class_precision_test": {
+      "Low": 0.4875,
+      "Medium": 0.3455,
+      "High": 0.668
+    },
+    "per_class_recall_test": {
+      "Low": 0.6084,
+      "Medium": 0.3174,
+      "High": 0.5316
+    },
+    "per_class_f1_test": {
+      "Low": 0.5413,
+      "Medium": 0.3309,
+      "High": 0.5921
+    },
+    "pred_dist_pct_test": {
+      "Low": 45.66,
+      "Medium": 28.95,
+      "High": 25.39
+    },
+    "extreme_error_pct_test": 10.32,
+    "within_1_class_pct_test": 89.68,
+    "val_mae_pax": 5.02,
+    "test_mae_pax": 4.998,
+    "val_rmse_pax": 6.541,
+    "test_rmse_pax": 6.497,
+    "confusion_matrix_test": [
+      [
+        5980,
+        3112,
+        737
+      ],
+      [
+        4251,
+        2687,
+        1527
+      ],
+      [
+        2035,
+        1979,
+        4556
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        6942,
+        2823,
+        64
+      ],
+      [
+        4930,
+        3150,
+        385
+      ],
+      [
+        2351,
+        3140,
+        3079
+      ]
+    ],
+    "calibration_method": "5Fold_OOF_Train_OrdinalCutoff",
+    "loss": "squared_error",
+    "target_transform": "log1p",
+    "n_iter_actual": 95
+  },
+  {
+    "model": "HGBR-Ordinal (poisson)",
+    "feature_set": "ord_71f",
+    "n_features": 71,
+    "model_type": "ordinal",
+    "model_file": "models/v5/hgbr_ordinal_71_poisson.pkl",
+    "n_train": 85964,
+    "fit_sec": 33.13,
+    "train_acc": 0.4914,
+    "val_acc": 0.4979,
+    "val_macro_f1": 0.4892,
+    "val_logloss": null,
+    "test_acc": 0.4958,
+    "test_precision_macro": 0.4955,
+    "test_recall_macro": 0.4884,
+    "test_macro_f1": 0.4866,
+    "test_weighted_f1": 0.4902,
+    "test_logloss": null,
+    "raw_val_acc": 0.4363,
+    "raw_val_macro_f1": 0.3671,
+    "raw_test_acc": 0.4356,
+    "raw_test_macro_f1": 0.3666,
+    "ordinal_cutoffs": [
+      10.44981,
+      15.22765
+    ],
+    "raw_cutoffs": [
+      9.0,
+      15.0
+    ],
+    "train_raw_cal_f1": 0.4889,
+    "overfit_gap_pct": -0.65,
+    "per_class_precision_test": {
+      "Low": 0.4872,
+      "Medium": 0.3429,
+      "High": 0.6565
+    },
+    "per_class_recall_test": {
+      "Low": 0.6285,
+      "Medium": 0.2803,
+      "High": 0.5564
+    },
+    "per_class_f1_test": {
+      "Low": 0.5489,
+      "Medium": 0.3085,
+      "High": 0.6023
+    },
+    "pred_dist_pct_test": {
+      "Low": 47.2,
+      "Medium": 25.76,
+      "High": 27.04
+    },
+    "extreme_error_pct_test": 10.82,
+    "within_1_class_pct_test": 89.18,
+    "val_mae_pax": 4.982,
+    "test_mae_pax": 4.964,
+    "val_rmse_pax": 6.357,
+    "test_rmse_pax": 6.315,
+    "confusion_matrix_test": [
+      [
+        6178,
+        2841,
+        810
+      ],
+      [
+        4407,
+        2373,
+        1685
+      ],
+      [
+        2096,
+        1706,
+        4768
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        2,
+        8762,
+        1065
+      ],
+      [
+        0,
+        6388,
+        2077
+      ],
+      [
+        0,
+        3259,
+        5311
+      ]
+    ],
+    "calibration_method": "5Fold_OOF_Train_OrdinalCutoff",
+    "loss": "poisson",
+    "target_transform": "raw_count",
+    "n_iter_actual": 91
+  },
+  {
+    "model": "FNN-Ordinal (BCE)",
+    "feature_set": "ord_71f",
+    "n_features": 71,
+    "model_type": "ordinal",
+    "model_file": "models/v5/fnn_ordinal_71.keras",
+    "n_train": 85964,
+    "fit_sec": 97.74,
+    "train_acc": 0.4852,
+    "val_acc": 0.4886,
+    "val_macro_f1": 0.4873,
+    "val_logloss": 0.946,
+    "test_acc": 0.4866,
+    "test_precision_macro": 0.4875,
+    "test_recall_macro": 0.4842,
+    "test_macro_f1": 0.4854,
+    "test_weighted_f1": 0.4868,
+    "test_logloss": 0.9461,
+    "raw_val_acc": 0.4175,
+    "raw_val_macro_f1": 0.3582,
+    "raw_test_acc": 0.4185,
+    "raw_test_macro_f1": 0.3589,
+    "ordinal_cutoffs": [
+      0.7137,
+      1.24414
+    ],
+    "raw_cutoffs": [
+      0.66667,
+      1.33333
+    ],
+    "train_raw_cal_f1": 0.4896,
+    "overfit_gap_pct": -0.34,
+    "per_class_precision_test": {
+      "Low": 0.4863,
+      "Medium": 0.3436,
+      "High": 0.6325
+    },
+    "per_class_recall_test": {
+      "Low": 0.5235,
+      "Medium": 0.3334,
+      "High": 0.5957
+    },
+    "per_class_f1_test": {
+      "Low": 0.5042,
+      "Medium": 0.3384,
+      "High": 0.6135
+    },
+    "pred_dist_pct_test": {
+      "Low": 39.38,
+      "Medium": 30.57,
+      "High": 30.04
+    },
+    "extreme_error_pct_test": 10.27,
+    "within_1_class_pct_test": 89.73,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null,
+    "confusion_matrix_test": [
+      [
+        5145,
+        3695,
+        989
+      ],
+      [
+        3666,
+        2822,
+        1977
+      ],
+      [
+        1769,
+        1696,
+        5105
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        331,
+        9436,
+        62
+      ],
+      [
+        264,
+        7823,
+        378
+      ],
+      [
+        111,
+        5370,
+        3089
+      ]
+    ],
+    "calibration_method": "Internal_Holdout20_Train_OrdinalCutoff",
+    "epochs_run": 16,
+    "ae_final_val_mse": null
+  },
+  {
+    "model": "RF (v5)",
+    "aug_key": "v5_85f",
+    "augmentation": "Train-Only Dynamic Profiles",
+    "n_train": 85964,
+    "fit_sec": 63.79,
+    "train_acc": 0.4899,
+    "raw_train_acc_fit": 0.5305,
+    "val_acc": 0.4978,
+    "val_macro_f1": 0.4935,
+    "val_logloss": 0.946,
+    "test_acc": 0.4897,
+    "test_precision_macro": 0.4921,
+    "test_recall_macro": 0.4844,
+    "test_macro_f1": 0.4855,
+    "test_weighted_f1": 0.4882,
+    "test_logloss": 0.9459,
+    "raw_val_acc": 0.532,
+    "raw_val_macro_f1": 0.4228,
+    "raw_test_acc": 0.5317,
+    "raw_test_macro_f1": 0.4228,
+    "macro_f1_multipliers": [
+      1.0,
+      1.35,
+      1.02
+    ],
+    "train_raw_cal_f1": 0.4908,
+    "per_class_recall_test": {
+      "Low": 0.5812,
+      "Medium": 0.3089,
+      "High": 0.5631
+    },
+    "per_class_f1_test": {
+      "Low": 0.5287,
+      "Medium": 0.3244,
+      "High": 0.6035
+    },
+    "pred_dist_pct_test": {
+      "Low": 43.87,
+      "Medium": 28.5,
+      "High": 27.64
+    },
+    "confusion_matrix_test": [
+      [
+        5713,
+        3248,
+        868
+      ],
+      [
+        4120,
+        2615,
+        1730
+      ],
+      [
+        1951,
+        1793,
+        4826
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8579,
+        9,
+        1241
+      ],
+      [
+        6071,
+        19,
+        2375
+      ],
+      [
+        2861,
+        23,
+        5686
+      ]
+    ],
+    "per_class_precision_test": {
+      "Low": 0.4848,
+      "Medium": 0.3416,
+      "High": 0.6501
+    },
+    "extreme_error_pct_test": 10.49,
+    "within_1_class_pct_test": 89.51,
+    "calibration_method": "5Fold_OOF_Train_MacroF1",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "multiclass_calibrated",
+    "model_file": "models/v5/rf_clf_v5.pkl",
+    "overfit_gap_pct": -0.79,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null
+  },
+  {
+    "model": "HGB (v5)",
+    "aug_key": "v5_85f",
+    "augmentation": "Train-Only Dynamic Profiles",
+    "n_train": 85964,
+    "fit_sec": 94.3,
+    "train_acc": 0.4901,
+    "raw_train_acc_fit": 0.5317,
+    "val_acc": 0.4965,
+    "val_macro_f1": 0.49,
+    "val_logloss": 0.9466,
+    "test_acc": 0.4874,
+    "test_precision_macro": 0.4861,
+    "test_recall_macro": 0.4816,
+    "test_macro_f1": 0.4808,
+    "test_weighted_f1": 0.4839,
+    "test_logloss": 0.9468,
+    "raw_val_acc": 0.5317,
+    "raw_val_macro_f1": 0.4232,
+    "raw_test_acc": 0.5315,
+    "raw_test_macro_f1": 0.4237,
+    "macro_f1_multipliers": [
+      1.0,
+      1.35,
+      1.04
+    ],
+    "train_raw_cal_f1": 0.491,
+    "per_class_recall_test": {
+      "Low": 0.5892,
+      "Medium": 0.2872,
+      "High": 0.5684
+    },
+    "per_class_f1_test": {
+      "Low": 0.5315,
+      "Medium": 0.3082,
+      "High": 0.6028
+    },
+    "pred_dist_pct_test": {
+      "Low": 44.52,
+      "Medium": 27.22,
+      "High": 28.25
+    },
+    "confusion_matrix_test": [
+      [
+        5791,
+        3147,
+        891
+      ],
+      [
+        4206,
+        2431,
+        1828
+      ],
+      [
+        1964,
+        1735,
+        4871
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8578,
+        19,
+        1232
+      ],
+      [
+        6073,
+        34,
+        2358
+      ],
+      [
+        2863,
+        41,
+        5666
+      ]
+    ],
+    "per_class_precision_test": {
+      "Low": 0.4842,
+      "Medium": 0.3324,
+      "High": 0.6418
+    },
+    "extreme_error_pct_test": 10.63,
+    "within_1_class_pct_test": 89.37,
+    "calibration_method": "5Fold_OOF_Train_MacroF1",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "multiclass_calibrated",
+    "model_file": "models/v5/hgb_clf_v5.pkl",
+    "n_iter_actual": 51,
+    "overfit_gap_pct": -0.64,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null
+  },
+  {
+    "model": "HGB (v5 Balanced)",
+    "aug_key": "v5_85f",
+    "augmentation": "Dynamic Profiles + Balanced",
+    "n_train": 85964,
+    "fit_sec": 93.99,
+    "train_acc": 0.4948,
+    "raw_train_acc_fit": 0.5366,
+    "val_acc": 0.5034,
+    "val_macro_f1": 0.4908,
+    "val_logloss": 0.9486,
+    "test_acc": 0.4969,
+    "test_precision_macro": 0.501,
+    "test_recall_macro": 0.4873,
+    "test_macro_f1": 0.4847,
+    "test_weighted_f1": 0.4892,
+    "test_logloss": 0.9488,
+    "raw_val_acc": 0.5311,
+    "raw_val_macro_f1": 0.4286,
+    "raw_test_acc": 0.5309,
+    "raw_test_macro_f1": 0.4291,
+    "macro_f1_multipliers": [
+      1.0,
+      1.15,
+      0.88
+    ],
+    "train_raw_cal_f1": 0.4907,
+    "per_class_recall_test": {
+      "Low": 0.6727,
+      "Medium": 0.2706,
+      "High": 0.5187
+    },
+    "per_class_f1_test": {
+      "Low": 0.5666,
+      "Medium": 0.3007,
+      "High": 0.5868
+    },
+    "pred_dist_pct_test": {
+      "Low": 50.29,
+      "Medium": 25.21,
+      "High": 24.5
+    },
+    "confusion_matrix_test": [
+      [
+        6612,
+        2542,
+        675
+      ],
+      [
+        4713,
+        2291,
+        1461
+      ],
+      [
+        2185,
+        1940,
+        4445
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8490,
+        108,
+        1231
+      ],
+      [
+        5997,
+        117,
+        2351
+      ],
+      [
+        2837,
+        77,
+        5656
+      ]
+    ],
+    "per_class_precision_test": {
+      "Low": 0.4894,
+      "Medium": 0.3383,
+      "High": 0.6754
+    },
+    "extreme_error_pct_test": 10.65,
+    "within_1_class_pct_test": 89.35,
+    "calibration_method": "5Fold_OOF_Train_MacroF1_BalancedWeight",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "multiclass_balanced",
+    "model_file": "models/v5/hgb_clf_v5_bal.pkl",
+    "n_iter_actual": 50,
+    "overfit_gap_pct": -0.86,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null
+  },
+  {
+    "model": "HGBR-Ordinal v5 (log1p sq)",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "ordinal",
+    "model_file": "models/v5/hgbr_ordinal_v5_sq.pkl",
+    "n_train": 85964,
+    "fit_sec": 34.39,
+    "train_acc": 0.4951,
+    "val_acc": 0.4959,
+    "val_macro_f1": 0.4873,
+    "val_logloss": null,
+    "test_acc": 0.4936,
+    "test_precision_macro": 0.4869,
+    "test_recall_macro": 0.4894,
+    "test_macro_f1": 0.4865,
+    "test_weighted_f1": 0.4889,
+    "test_logloss": null,
+    "raw_val_acc": 0.4867,
+    "raw_val_macro_f1": 0.4794,
+    "raw_test_acc": 0.4874,
+    "raw_test_macro_f1": 0.4809,
+    "ordinal_cutoffs": [
+      2.28942,
+      2.67746
+    ],
+    "raw_cutoffs": [
+      2.30259,
+      2.77259
+    ],
+    "train_raw_cal_f1": 0.4952,
+    "overfit_gap_pct": -0.08,
+    "per_class_precision_test": {
+      "Low": 0.4878,
+      "Medium": 0.3454,
+      "High": 0.6276
+    },
+    "per_class_recall_test": {
+      "Low": 0.5615,
+      "Medium": 0.2919,
+      "High": 0.6148
+    },
+    "per_class_f1_test": {
+      "Low": 0.522,
+      "Medium": 0.3164,
+      "High": 0.6212
+    },
+    "pred_dist_pct_test": {
+      "Low": 42.12,
+      "Medium": 26.63,
+      "High": 31.25
+    },
+    "extreme_error_pct_test": 10.9,
+    "within_1_class_pct_test": 89.1,
+    "val_mae_pax": 5.019,
+    "test_mae_pax": 4.995,
+    "val_rmse_pax": 6.537,
+    "test_rmse_pax": 6.494,
+    "confusion_matrix_test": [
+      [
+        5519,
+        3262,
+        1048
+      ],
+      [
+        3916,
+        2471,
+        2078
+      ],
+      [
+        1880,
+        1421,
+        5269
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        6761,
+        3010,
+        58
+      ],
+      [
+        4833,
+        3256,
+        376
+      ],
+      [
+        2282,
+        3211,
+        3077
+      ]
+    ],
+    "calibration_method": "5Fold_OOF_Train_OrdinalCutoff",
+    "loss": "squared_error",
+    "target_transform": "log1p",
+    "n_iter_actual": 99
+  },
+  {
+    "model": "HGBR-Ordinal v5 (poisson)",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "ordinal",
+    "model_file": "models/v5/hgbr_ordinal_v5_poisson.pkl",
+    "n_train": 85964,
+    "fit_sec": 37.21,
+    "train_acc": 0.4932,
+    "val_acc": 0.4929,
+    "val_macro_f1": 0.4897,
+    "val_logloss": null,
+    "test_acc": 0.4902,
+    "test_precision_macro": 0.493,
+    "test_recall_macro": 0.4862,
+    "test_macro_f1": 0.488,
+    "test_weighted_f1": 0.4902,
+    "test_logloss": null,
+    "raw_val_acc": 0.4382,
+    "raw_val_macro_f1": 0.3685,
+    "raw_test_acc": 0.4343,
+    "raw_test_macro_f1": 0.3655,
+    "ordinal_cutoffs": [
+      10.41641,
+      15.20324
+    ],
+    "raw_cutoffs": [
+      9.0,
+      15.0
+    ],
+    "train_raw_cal_f1": 0.4956,
+    "overfit_gap_pct": 0.03,
+    "per_class_precision_test": {
+      "Low": 0.4891,
+      "Medium": 0.344,
+      "High": 0.6458
+    },
+    "per_class_recall_test": {
+      "Low": 0.5583,
+      "Medium": 0.326,
+      "High": 0.5742
+    },
+    "per_class_f1_test": {
+      "Low": 0.5214,
+      "Medium": 0.3348,
+      "High": 0.6079
+    },
+    "pred_dist_pct_test": {
+      "Low": 41.77,
+      "Medium": 29.87,
+      "High": 28.37
+    },
+    "extreme_error_pct_test": 10.15,
+    "within_1_class_pct_test": 89.85,
+    "val_mae_pax": 4.978,
+    "test_mae_pax": 4.967,
+    "val_rmse_pax": 6.353,
+    "test_rmse_pax": 6.318,
+    "confusion_matrix_test": [
+      [
+        5488,
+        3461,
+        880
+      ],
+      [
+        3886,
+        2760,
+        1819
+      ],
+      [
+        1847,
+        1802,
+        4921
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        0,
+        8760,
+        1069
+      ],
+      [
+        0,
+        6340,
+        2125
+      ],
+      [
+        0,
+        3243,
+        5327
+      ]
+    ],
+    "calibration_method": "5Fold_OOF_Train_OrdinalCutoff",
+    "loss": "poisson",
+    "target_transform": "raw_count",
+    "n_iter_actual": 101
+  },
+  {
+    "model": "HGBR-Ordinal v5 (log1p L1)",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "ordinal",
+    "model_file": "models/v5/hgbr_ordinal_v5_abs.pkl",
+    "n_train": 85964,
+    "fit_sec": 40.94,
+    "train_acc": 0.4896,
+    "val_acc": 0.4968,
+    "val_macro_f1": 0.4947,
+    "val_logloss": null,
+    "test_acc": 0.4904,
+    "test_precision_macro": 0.4986,
+    "test_recall_macro": 0.4854,
+    "test_macro_f1": 0.4887,
+    "test_weighted_f1": 0.4913,
+    "test_logloss": null,
+    "raw_val_acc": 0.4274,
+    "raw_val_macro_f1": 0.3617,
+    "raw_test_acc": 0.4221,
+    "raw_test_macro_f1": 0.3573,
+    "ordinal_cutoffs": [
+      2.39695,
+      2.75576
+    ],
+    "raw_cutoffs": [
+      2.30259,
+      2.77259
+    ],
+    "train_raw_cal_f1": 0.4919,
+    "overfit_gap_pct": -0.72,
+    "per_class_precision_test": {
+      "Low": 0.4888,
+      "Medium": 0.3456,
+      "High": 0.6615
+    },
+    "per_class_recall_test": {
+      "Low": 0.5794,
+      "Medium": 0.3342,
+      "High": 0.5425
+    },
+    "per_class_f1_test": {
+      "Low": 0.5303,
+      "Medium": 0.3398,
+      "High": 0.5961
+    },
+    "pred_dist_pct_test": {
+      "Low": 43.37,
+      "Medium": 30.47,
+      "High": 26.16
+    },
+    "extreme_error_pct_test": 10.05,
+    "within_1_class_pct_test": 89.95,
+    "val_mae_pax": 4.957,
+    "test_mae_pax": 4.943,
+    "val_rmse_pax": 6.379,
+    "test_rmse_pax": 6.338,
+    "confusion_matrix_test": [
+      [
+        5695,
+        3368,
+        766
+      ],
+      [
+        4023,
+        2829,
+        1613
+      ],
+      [
+        1933,
+        1988,
+        4649
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        87,
+        9237,
+        505
+      ],
+      [
+        60,
+        7235,
+        1170
+      ],
+      [
+        28,
+        4525,
+        4017
+      ]
+    ],
+    "calibration_method": "5Fold_OOF_Train_OrdinalCutoff",
+    "loss": "absolute_error",
+    "target_transform": "log1p",
+    "n_iter_actual": 107
+  },
+  {
+    "model": "FNN-Ordinal v5 (BCE)",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "ordinal",
+    "model_file": "models/v5/fnn_ordinal_v5.keras",
+    "n_train": 85964,
+    "fit_sec": 126.58,
+    "train_acc": 0.4946,
+    "val_acc": 0.517,
+    "val_macro_f1": 0.4698,
+    "val_logloss": 0.9465,
+    "test_acc": 0.5151,
+    "test_precision_macro": 0.486,
+    "test_recall_macro": 0.5028,
+    "test_macro_f1": 0.4698,
+    "test_weighted_f1": 0.4763,
+    "test_logloss": 0.9466,
+    "raw_val_acc": 0.415,
+    "raw_val_macro_f1": 0.3387,
+    "raw_test_acc": 0.4156,
+    "raw_test_macro_f1": 0.3392,
+    "ordinal_cutoffs": [
+      0.72971,
+      1.23251
+    ],
+    "raw_cutoffs": [
+      0.66667,
+      1.33333
+    ],
+    "train_raw_cal_f1": 0.4897,
+    "overfit_gap_pct": -2.24,
+    "per_class_precision_test": {
+      "Low": 0.4881,
+      "Medium": 0.3497,
+      "High": 0.6201
+    },
+    "per_class_recall_test": {
+      "Low": 0.7342,
+      "Medium": 0.1328,
+      "High": 0.6414
+    },
+    "per_class_f1_test": {
+      "Low": 0.5863,
+      "Medium": 0.1925,
+      "High": 0.6306
+    },
+    "pred_dist_pct_test": {
+      "Low": 55.04,
+      "Medium": 11.96,
+      "High": 33.0
+    },
+    "extreme_error_pct_test": 13.39,
+    "within_1_class_pct_test": 86.61,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null,
+    "confusion_matrix_test": [
+      [
+        7216,
+        1465,
+        1148
+      ],
+      [
+        5121,
+        1124,
+        2220
+      ],
+      [
+        2448,
+        625,
+        5497
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        0,
+        9772,
+        57
+      ],
+      [
+        0,
+        8091,
+        374
+      ],
+      [
+        0,
+        5497,
+        3073
+      ]
+    ],
+    "calibration_method": "Internal_Holdout20_Train_OrdinalCutoff",
+    "epochs_run": 16,
+    "ae_final_val_mse": null
+  },
+  {
+    "model": "FNN-TL-Ordinal v5 (AE+BCE)",
+    "feature_set": "v5_85f",
+    "n_features": 85,
+    "model_type": "ordinal",
+    "model_file": "models/v5/fnn_tl_ordinal_v5.keras",
+    "n_train": 85964,
+    "fit_sec": 267.68,
+    "train_acc": 0.493,
+    "val_acc": 0.5037,
+    "val_macro_f1": 0.4856,
+    "val_logloss": 0.9459,
+    "test_acc": 0.5028,
+    "test_precision_macro": 0.4944,
+    "test_recall_macro": 0.4933,
+    "test_macro_f1": 0.4843,
+    "test_weighted_f1": 0.4889,
+    "test_logloss": 0.9456,
+    "raw_val_acc": 0.4269,
+    "raw_val_macro_f1": 0.3982,
+    "raw_test_acc": 0.4275,
+    "raw_test_macro_f1": 0.3977,
+    "ordinal_cutoffs": [
+      0.71017,
+      1.23597
+    ],
+    "raw_cutoffs": [
+      0.66667,
+      1.33333
+    ],
+    "train_raw_cal_f1": 0.4888,
+    "overfit_gap_pct": -1.07,
+    "per_class_precision_test": {
+      "Low": 0.4868,
+      "Medium": 0.3476,
+      "High": 0.6489
+    },
+    "per_class_recall_test": {
+      "Low": 0.6746,
+      "Medium": 0.2338,
+      "High": 0.5715
+    },
+    "per_class_f1_test": {
+      "Low": 0.5655,
+      "Medium": 0.2795,
+      "High": 0.6078
+    },
+    "pred_dist_pct_test": {
+      "Low": 50.71,
+      "Medium": 21.2,
+      "High": 28.1
+    },
+    "extreme_error_pct_test": 11.74,
+    "within_1_class_pct_test": 88.26,
+    "val_mae_pax": null,
+    "test_mae_pax": null,
+    "val_rmse_pax": null,
+    "test_rmse_pax": null,
+    "confusion_matrix_test": [
+      [
+        6631,
+        2297,
+        901
+      ],
+      [
+        4737,
+        1979,
+        1749
+      ],
+      [
+        2254,
+        1418,
+        4898
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        1170,
+        8585,
+        74
+      ],
+      [
+        846,
+        7221,
+        398
+      ],
+      [
+        405,
+        5071,
+        3094
+      ]
+    ],
+    "calibration_method": "Internal_Holdout20_Train_OrdinalCutoff",
+    "epochs_run": 21,
+    "ae_final_val_mse": 0.10355
+  }
+]

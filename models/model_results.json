@@ -4,17 +4,17 @@
     "aug_key": "Baseline",
     "augmentation": "Baseline (Tanpa Aug)",
     "n_train": 85964,
-    "fit_sec": 10.31,
-    "train_acc": 0.5575,
+    "fit_sec": 50.78,
+    "train_acc": 0.4933,
     "raw_train_acc_fit": 0.5292,
-    "val_acc": 0.4923,
-    "val_macro_f1": 0.4922,
+    "val_acc": 0.4969,
+    "val_macro_f1": 0.493,
     "val_logloss": 0.9462,
-    "test_acc": 0.4862,
-    "test_precision_macro": 0.4969,
-    "test_recall_macro": 0.4821,
-    "test_macro_f1": 0.4866,
-    "test_weighted_f1": 0.4886,
+    "test_acc": 0.4891,
+    "test_precision_macro": 0.4886,
+    "test_recall_macro": 0.4849,
+    "test_macro_f1": 0.4852,
+    "test_weighted_f1": 0.4873,
     "test_logloss": 0.9463,
     "raw_val_acc": 0.5321,
     "raw_val_macro_f1": 0.422,
@@ -23,39 +23,39 @@
     "macro_f1_multipliers": [
       1.0,
       1.35,
-      1.02
+      1.06
     ],
-    "train_raw_cal_f1": 0.5573,
+    "train_raw_cal_f1": 0.4912,
     "per_class_recall_test": {
       "Low": 0.558,
-      "Medium": 0.3438,
-      "High": 0.5443
+      "Medium": 0.309,
+      "High": 0.5877
     },
     "per_class_f1_test": {
       "Low": 0.5178,
-      "Medium": 0.3431,
-      "High": 0.5987
+      "Medium": 0.3248,
+      "High": 0.6129
     },
     "pred_dist_pct_test": {
       "Low": 42.27,
-      "Medium": 31.63,
-      "High": 26.11
+      "Medium": 28.45,
+      "High": 29.28
     },
     "confusion_matrix_test": [
       [
         5485,
-        3570,
-        774
+        3383,
+        961
       ],
       [
         3981,
-        2910,
-        1574
+        2616,
+        1868
       ],
       [
         1889,
-        2016,
-        4665
+        1644,
+        5037
       ]
     ],
     "confusion_matrix_test_raw": [
@@ -78,105 +78,105 @@
     "n_iter_actual": null,
     "epochs_run": null,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 6.52
+    "overfit_gap_pct": -0.36
   },
   {
     "model": "HistGradientBoosting",
     "aug_key": "Baseline",
     "augmentation": "Baseline (Tanpa Aug)",
     "n_train": 85964,
-    "fit_sec": 8.72,
-    "train_acc": 0.5187,
-    "raw_train_acc_fit": 0.5297,
-    "val_acc": 0.4875,
-    "val_macro_f1": 0.4905,
+    "fit_sec": 83.28,
+    "train_acc": 0.4925,
+    "raw_train_acc_fit": 0.5294,
+    "val_acc": 0.4941,
+    "val_macro_f1": 0.4911,
     "val_logloss": 0.9465,
-    "test_acc": 0.4801,
-    "test_precision_macro": 0.4896,
-    "test_recall_macro": 0.4785,
-    "test_macro_f1": 0.483,
-    "test_weighted_f1": 0.4839,
-    "test_logloss": 0.9473,
-    "raw_val_acc": 0.5324,
-    "raw_val_macro_f1": 0.4238,
+    "test_acc": 0.4905,
+    "test_precision_macro": 0.4945,
+    "test_recall_macro": 0.486,
+    "test_macro_f1": 0.488,
+    "test_weighted_f1": 0.4902,
+    "test_logloss": 0.9468,
+    "raw_val_acc": 0.5316,
+    "raw_val_macro_f1": 0.4226,
     "raw_test_acc": 0.5312,
-    "raw_test_macro_f1": 0.423,
+    "raw_test_macro_f1": 0.4228,
     "macro_f1_multipliers": [
       1.0,
-      1.375,
-      1.06
+      1.35,
+      1.04
     ],
-    "train_raw_cal_f1": 0.5211,
+    "train_raw_cal_f1": 0.4917,
     "per_class_recall_test": {
-      "Low": 0.5021,
-      "Medium": 0.3656,
-      "High": 0.5679
+      "Low": 0.5683,
+      "Medium": 0.3232,
+      "High": 0.5664
     },
     "per_class_f1_test": {
-      "Low": 0.492,
-      "Medium": 0.3523,
-      "High": 0.6047
+      "Low": 0.5234,
+      "Medium": 0.3342,
+      "High": 0.6063
     },
     "pred_dist_pct_test": {
-      "Low": 38.09,
-      "Medium": 33.89,
-      "High": 28.02
+      "Low": 42.86,
+      "Medium": 29.43,
+      "High": 27.7
     },
     "confusion_matrix_test": [
       [
-        4935,
-        3990,
-        904
+        5586,
+        3359,
+        884
       ],
       [
-        3613,
-        3095,
-        1757
+        4025,
+        2736,
+        1704
       ],
       [
-        1684,
-        2019,
-        4867
+        1904,
+        1812,
+        4854
       ]
     ],
     "confusion_matrix_test_raw": [
       [
-        8564,
-        22,
-        1243
+        8571,
+        23,
+        1235
       ],
       [
         6064,
-        26,
-        2375
+        23,
+        2378
       ],
       [
-        2860,
-        29,
-        5681
+        2862,
+        33,
+        5675
       ]
     ],
-    "n_iter_actual": 50.0,
+    "n_iter_actual": 53.0,
     "epochs_run": null,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 3.12
+    "overfit_gap_pct": -0.16
   },
   {
     "model": "FNN (Keras)",
     "aug_key": "Baseline",
     "augmentation": "Baseline (Tanpa Aug)",
     "n_train": 85964,
-    "fit_sec": 42.94,
-    "train_acc": 0.5016,
+    "fit_sec": 105.29,
+    "train_acc": 0.4889,
     "raw_train_acc_fit": 0.5285,
-    "val_acc": 0.4897,
-    "val_macro_f1": 0.4915,
+    "val_acc": 0.4611,
+    "val_macro_f1": 0.4527,
     "val_logloss": 0.9497,
-    "test_acc": 0.4863,
-    "test_precision_macro": 0.4953,
-    "test_recall_macro": 0.4845,
-    "test_macro_f1": 0.4888,
-    "test_weighted_f1": 0.4899,
+    "test_acc": 0.4572,
+    "test_precision_macro": 0.4814,
+    "test_recall_macro": 0.4697,
+    "test_macro_f1": 0.4495,
+    "test_weighted_f1": 0.4423,
     "test_logloss": 0.9494,
     "raw_val_acc": 0.5323,
     "raw_val_macro_f1": 0.422,
@@ -184,40 +184,40 @@
     "raw_test_macro_f1": 0.4217,
     "macro_f1_multipliers": [
       1.0,
-      1.3,
-      0.96
+      1.375,
+      1.08
     ],
-    "train_raw_cal_f1": 0.5033,
+    "train_raw_cal_f1": 0.489,
     "per_class_recall_test": {
-      "Low": 0.5135,
-      "Medium": 0.3727,
-      "High": 0.5673
+      "Low": 0.2109,
+      "Medium": 0.5522,
+      "High": 0.646
     },
     "per_class_f1_test": {
-      "Low": 0.5017,
-      "Medium": 0.36,
-      "High": 0.6048
+      "Low": 0.2937,
+      "Medium": 0.4235,
+      "High": 0.6312
     },
     "pred_dist_pct_test": {
-      "Low": 38.31,
-      "Medium": 33.74,
-      "High": 27.95
+      "Low": 15.95,
+      "Medium": 50.66,
+      "High": 33.39
     },
     "confusion_matrix_test": [
       [
-        5047,
-        3888,
-        894
+        2073,
+        6578,
+        1178
       ],
       [
-        3557,
-        3155,
-        1753
+        1535,
+        4674,
+        2256
       ],
       [
-        1688,
-        2020,
-        4862
+        678,
+        2356,
+        5536
       ]
     ],
     "confusion_matrix_test_raw": [
@@ -240,24 +240,24 @@
     "n_iter_actual": null,
     "epochs_run": 16.0,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 1.19
+    "overfit_gap_pct": 2.78
   },
   {
     "model": "FNN-TL (Transfer Learning)",
     "aug_key": "Baseline",
     "augmentation": "Baseline (Tanpa Aug)",
     "n_train": 85964,
-    "fit_sec": 116.17,
-    "train_acc": 0.5004,
+    "fit_sec": 215.41,
+    "train_acc": 0.4961,
     "raw_train_acc_fit": 0.5284,
-    "val_acc": 0.4882,
-    "val_macro_f1": 0.4915,
+    "val_acc": 0.5015,
+    "val_macro_f1": 0.4899,
     "val_logloss": 0.9461,
-    "test_acc": 0.4824,
-    "test_precision_macro": 0.4963,
-    "test_recall_macro": 0.48,
-    "test_macro_f1": 0.4857,
-    "test_weighted_f1": 0.4871,
+    "test_acc": 0.4953,
+    "test_precision_macro": 0.4904,
+    "test_recall_macro": 0.4875,
+    "test_macro_f1": 0.4831,
+    "test_weighted_f1": 0.4869,
     "test_logloss": 0.9456,
     "raw_val_acc": 0.5324,
     "raw_val_macro_f1": 0.422,
@@ -265,40 +265,40 @@
     "raw_test_macro_f1": 0.4215,
     "macro_f1_multipliers": [
       1.0,
-      1.375,
+      1.35,
       1.04
     ],
-    "train_raw_cal_f1": 0.5032,
+    "train_raw_cal_f1": 0.4938,
     "per_class_recall_test": {
-      "Low": 0.5236,
-      "Medium": 0.3746,
-      "High": 0.5418
+      "Low": 0.6334,
+      "Medium": 0.2604,
+      "High": 0.5688
     },
     "per_class_f1_test": {
-      "Low": 0.5034,
-      "Medium": 0.3587,
-      "High": 0.5951
+      "Low": 0.5493,
+      "Medium": 0.2949,
+      "High": 0.6051
     },
     "pred_dist_pct_test": {
-      "Low": 39.51,
-      "Medium": 34.31,
-      "High": 26.18
+      "Low": 47.8,
+      "Medium": 24.13,
+      "High": 28.08
     },
     "confusion_matrix_test": [
       [
-        5146,
-        3892,
-        791
+        6226,
+        2720,
+        883
       ],
       [
-        3694,
-        3171,
-        1600
+        4476,
+        2204,
+        1785
       ],
       [
-        1774,
-        2153,
-        4643
+        2138,
+        1557,
+        4875
       ]
     ],
     "confusion_matrix_test_raw": [
@@ -321,632 +321,632 @@
     "n_iter_actual": null,
     "epochs_run": 21.0,
     "ae_final_val_mse": 0.10277,
-    "overfit_gap_pct": 1.22
+    "overfit_gap_pct": -0.54
   },
   {
     "model": "Random Forest",
     "aug_key": "SMOTE",
     "augmentation": "SMOTE (Balancing)",
     "n_train": 92769,
-    "fit_sec": 12.95,
-    "train_acc": 0.5521,
-    "raw_train_acc_fit": 0.5312,
-    "val_acc": 0.4872,
-    "val_macro_f1": 0.489,
-    "val_logloss": 0.9483,
-    "test_acc": 0.4842,
-    "test_precision_macro": 0.4984,
-    "test_recall_macro": 0.4809,
-    "test_macro_f1": 0.4867,
-    "test_weighted_f1": 0.4884,
-    "test_logloss": 0.9479,
-    "raw_val_acc": 0.5311,
-    "raw_val_macro_f1": 0.4252,
-    "raw_test_acc": 0.5308,
-    "raw_test_macro_f1": 0.4259,
+    "fit_sec": 45.77,
+    "train_acc": 0.4935,
+    "raw_train_acc_fit": 0.5209,
+    "val_acc": 0.5,
+    "val_macro_f1": 0.4928,
+    "val_logloss": 0.9484,
+    "test_acc": 0.4904,
+    "test_precision_macro": 0.4915,
+    "test_recall_macro": 0.4845,
+    "test_macro_f1": 0.4845,
+    "test_weighted_f1": 0.4875,
+    "test_logloss": 0.9482,
+    "raw_val_acc": 0.5322,
+    "raw_val_macro_f1": 0.4282,
+    "raw_test_acc": 0.53,
+    "raw_test_macro_f1": 0.426,
     "macro_f1_multipliers": [
       1.0,
-      1.2,
+      1.175,
       0.94
     ],
-    "train_raw_cal_f1": 0.5533,
+    "train_raw_cal_f1": 0.4907,
     "per_class_recall_test": {
-      "Low": 0.5405,
-      "Medium": 0.3662,
-      "High": 0.5361
+      "Low": 0.5943,
+      "Medium": 0.2946,
+      "High": 0.5646
     },
     "per_class_f1_test": {
-      "Low": 0.5121,
-      "Medium": 0.3541,
-      "High": 0.5939
+      "Low": 0.533,
+      "Medium": 0.3152,
+      "High": 0.6053
     },
     "pred_dist_pct_test": {
-      "Low": 40.65,
-      "Medium": 33.67,
-      "High": 25.69
+      "Low": 44.99,
+      "Medium": 27.39,
+      "High": 27.62
     },
     "confusion_matrix_test": [
       [
-        5313,
-        3744,
-        772
+        5841,
+        3123,
+        865
       ],
       [
-        3830,
-        3100,
-        1535
+        4256,
+        2494,
+        1715
       ],
       [
-        1776,
-        2200,
-        4594
+        1990,
+        1741,
+        4839
       ]
     ],
     "confusion_matrix_test_raw": [
       [
-        8515,
-        76,
-        1238
+        8478,
+        111,
+        1240
       ],
       [
-        6022,
-        69,
-        2374
+        6014,
+        75,
+        2376
       ],
       [
-        2832,
-        62,
-        5676
+        2825,
+        59,
+        5686
       ]
     ],
     "n_iter_actual": null,
     "epochs_run": null,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 6.49
+    "overfit_gap_pct": -0.65
   },
   {
     "model": "HistGradientBoosting",
     "aug_key": "SMOTE",
     "augmentation": "SMOTE (Balancing)",
     "n_train": 92769,
-    "fit_sec": 26.37,
-    "train_acc": 0.5503,
-    "raw_train_acc_fit": 0.5526,
-    "val_acc": 0.4909,
-    "val_macro_f1": 0.4916,
-    "val_logloss": 0.9508,
-    "test_acc": 0.4841,
-    "test_precision_macro": 0.4968,
-    "test_recall_macro": 0.4803,
-    "test_macro_f1": 0.4855,
-    "test_weighted_f1": 0.4875,
-    "test_logloss": 0.9517,
-    "raw_val_acc": 0.5277,
-    "raw_val_macro_f1": 0.4433,
-    "raw_test_acc": 0.5261,
-    "raw_test_macro_f1": 0.4439,
+    "fit_sec": 120.41,
+    "train_acc": 0.4928,
+    "raw_train_acc_fit": 0.5332,
+    "val_acc": 0.4901,
+    "val_macro_f1": 0.4879,
+    "val_logloss": 0.9477,
+    "test_acc": 0.4908,
+    "test_precision_macro": 0.4919,
+    "test_recall_macro": 0.4867,
+    "test_macro_f1": 0.4878,
+    "test_weighted_f1": 0.49,
+    "test_logloss": 0.948,
+    "raw_val_acc": 0.5321,
+    "raw_val_macro_f1": 0.4259,
+    "raw_test_acc": 0.5306,
+    "raw_test_macro_f1": 0.4246,
     "macro_f1_multipliers": [
       1.0,
-      1.25,
-      0.96
+      1.225,
+      0.98
     ],
-    "train_raw_cal_f1": 0.5508,
+    "train_raw_cal_f1": 0.4925,
     "per_class_recall_test": {
-      "Low": 0.5515,
-      "Medium": 0.3552,
-      "High": 0.5342
+      "Low": 0.5605,
+      "Medium": 0.32,
+      "High": 0.5796
     },
     "per_class_f1_test": {
-      "Low": 0.5169,
-      "Medium": 0.3481,
-      "High": 0.5916
+      "Low": 0.5221,
+      "Medium": 0.332,
+      "High": 0.6092
     },
     "pred_dist_pct_test": {
-      "Low": 41.49,
-      "Medium": 32.8,
-      "High": 25.71
+      "Low": 41.97,
+      "Medium": 29.23,
+      "High": 28.8
     },
     "confusion_matrix_test": [
       [
-        5421,
-        3636,
-        772
+        5509,
+        3386,
+        934
       ],
       [
-        3901,
-        3007,
-        1557
+        3920,
+        2709,
+        1836
       ],
       [
-        1823,
-        2169,
-        4578
+        1845,
+        1758,
+        4967
       ]
     ],
     "confusion_matrix_test_raw": [
       [
-        8232,
-        415,
-        1182
+        8529,
+        69,
+        1231
       ],
       [
-        5818,
-        408,
-        2239
+        6047,
+        51,
+        2367
       ],
       [
-        2738,
-        338,
-        5494
+        2846,
+        51,
+        5673
       ]
     ],
-    "n_iter_actual": 150.0,
+    "n_iter_actual": 49.0,
     "epochs_run": null,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 5.94
+    "overfit_gap_pct": 0.27
   },
   {
     "model": "FNN (Keras)",
     "aug_key": "SMOTE",
     "augmentation": "SMOTE (Balancing)",
     "n_train": 92769,
-    "fit_sec": 49.53,
-    "train_acc": 0.5029,
-    "raw_train_acc_fit": 0.5106,
-    "val_acc": 0.4908,
-    "val_macro_f1": 0.4914,
-    "val_logloss": 0.9491,
-    "test_acc": 0.4888,
-    "test_precision_macro": 0.502,
-    "test_recall_macro": 0.4845,
-    "test_macro_f1": 0.4896,
-    "test_weighted_f1": 0.4917,
-    "test_logloss": 0.9491,
-    "raw_val_acc": 0.5315,
-    "raw_val_macro_f1": 0.4278,
-    "raw_test_acc": 0.53,
-    "raw_test_macro_f1": 0.427,
+    "fit_sec": 108.22,
+    "train_acc": 0.4935,
+    "raw_train_acc_fit": 0.5107,
+    "val_acc": 0.4897,
+    "val_macro_f1": 0.4904,
+    "val_logloss": 0.949,
+    "test_acc": 0.485,
+    "test_precision_macro": 0.4879,
+    "test_recall_macro": 0.4858,
+    "test_macro_f1": 0.4866,
+    "test_weighted_f1": 0.4864,
+    "test_logloss": 0.9486,
+    "raw_val_acc": 0.5316,
+    "raw_val_macro_f1": 0.4259,
+    "raw_test_acc": 0.5307,
+    "raw_test_macro_f1": 0.4255,
     "macro_f1_multipliers": [
       1.0,
-      1.15,
-      0.9
+      1.175,
+      0.98
     ],
-    "train_raw_cal_f1": 0.5031,
+    "train_raw_cal_f1": 0.4906,
     "per_class_recall_test": {
-      "Low": 0.564,
-      "Medium": 0.3548,
-      "High": 0.5348
+      "Low": 0.4598,
+      "Medium": 0.374,
+      "High": 0.6237
     },
     "per_class_f1_test": {
-      "Low": 0.5217,
-      "Medium": 0.3515,
-      "High": 0.5958
+      "Low": 0.4726,
+      "Medium": 0.3614,
+      "High": 0.6258
     },
     "pred_dist_pct_test": {
-      "Low": 42.53,
-      "Medium": 32.1,
-      "High": 25.36
+      "Low": 34.6,
+      "Medium": 33.71,
+      "High": 31.69
     },
     "confusion_matrix_test": [
       [
-        5544,
-        3532,
-        753
+        4519,
+        4232,
+        1078
       ],
       [
-        3984,
-        3003,
-        1478
+        3209,
+        3166,
+        2090
       ],
       [
-        1898,
-        2089,
-        4583
+        1568,
+        1657,
+        5345
       ]
     ],
     "confusion_matrix_test_raw": [
       [
-        8446,
-        139,
-        1244
+        8491,
+        90,
+        1248
       ],
       [
-        5986,
-        90,
+        6014,
+        62,
         2389
       ],
       [
-        2825,
-        44,
-        5701
+        2833,
+        33,
+        5704
       ]
     ],
     "n_iter_actual": null,
     "epochs_run": 16.0,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 1.21
+    "overfit_gap_pct": 0.38
   },
   {
     "model": "FNN-TL (Transfer Learning)",
     "aug_key": "SMOTE",
     "augmentation": "SMOTE (Balancing)",
     "n_train": 92769,
-    "fit_sec": 129.25,
-    "train_acc": 0.5029,
-    "raw_train_acc_fit": 0.5099,
-    "val_acc": 0.4885,
-    "val_macro_f1": 0.4893,
-    "val_logloss": 0.9487,
-    "test_acc": 0.4845,
-    "test_precision_macro": 0.4993,
-    "test_recall_macro": 0.4805,
-    "test_macro_f1": 0.4861,
-    "test_weighted_f1": 0.4882,
-    "test_logloss": 0.948,
-    "raw_val_acc": 0.5324,
-    "raw_val_macro_f1": 0.422,
+    "fit_sec": 272.35,
+    "train_acc": 0.4961,
+    "raw_train_acc_fit": 0.5102,
+    "val_acc": 0.4952,
+    "val_macro_f1": 0.4925,
+    "val_logloss": 0.9486,
+    "test_acc": 0.4871,
+    "test_precision_macro": 0.4854,
+    "test_recall_macro": 0.4846,
+    "test_macro_f1": 0.4846,
+    "test_weighted_f1": 0.4861,
+    "test_logloss": 0.9481,
+    "raw_val_acc": 0.5322,
+    "raw_val_macro_f1": 0.4222,
     "raw_test_acc": 0.5318,
-    "raw_test_macro_f1": 0.4215,
+    "raw_test_macro_f1": 0.4219,
     "macro_f1_multipliers": [
       1.0,
       1.175,
-      0.9
+      0.96
     ],
-    "train_raw_cal_f1": 0.5037,
+    "train_raw_cal_f1": 0.4895,
     "per_class_recall_test": {
-      "Low": 0.5567,
-      "Medium": 0.3584,
-      "High": 0.5263
+      "Low": 0.524,
+      "Medium": 0.3203,
+      "High": 0.6097
     },
     "per_class_f1_test": {
-      "Low": 0.5183,
-      "Medium": 0.3505,
-      "High": 0.5896
+      "Low": 0.5032,
+      "Medium": 0.3305,
+      "High": 0.62
     },
     "pred_dist_pct_test": {
-      "Low": 42.02,
-      "Medium": 32.94,
-      "High": 25.05
+      "Low": 39.61,
+      "Medium": 29.55,
+      "High": 30.84
     },
     "confusion_matrix_test": [
       [
-        5472,
-        3627,
-        730
+        5150,
+        3631,
+        1048
       ],
       [
-        3942,
-        3034,
-        1489
+        3743,
+        2711,
+        2011
       ],
       [
-        1873,
-        2187,
-        4510
+        1748,
+        1597,
+        5225
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8577,
+        4,
+        1248
+      ],
+      [
+        6073,
+        5,
+        2387
+      ],
+      [
+        2863,
+        3,
+        5704
+      ]
+    ],
+    "n_iter_actual": null,
+    "epochs_run": 21.0,
+    "ae_final_val_mse": 0.094,
+    "overfit_gap_pct": 0.09
+  },
+  {
+    "model": "Random Forest",
+    "aug_key": "SMOTE_Jitter",
+    "augmentation": "SMOTE + Jitter (2x)",
+    "n_train": 185538,
+    "fit_sec": 151.79,
+    "train_acc": 0.4896,
+    "raw_train_acc_fit": 0.515,
+    "val_acc": 0.4969,
+    "val_macro_f1": 0.4914,
+    "val_logloss": 0.9475,
+    "test_acc": 0.4902,
+    "test_precision_macro": 0.4871,
+    "test_recall_macro": 0.4864,
+    "test_macro_f1": 0.4855,
+    "test_weighted_f1": 0.4877,
+    "test_logloss": 0.947,
+    "raw_val_acc": 0.5322,
+    "raw_val_macro_f1": 0.4228,
+    "raw_test_acc": 0.5316,
+    "raw_test_macro_f1": 0.4224,
+    "macro_f1_multipliers": [
+      1.0,
+      1.2,
+      0.98
+    ],
+    "train_raw_cal_f1": 0.4896,
+    "per_class_recall_test": {
+      "Low": 0.553,
+      "Medium": 0.3048,
+      "High": 0.6014
+    },
+    "per_class_f1_test": {
+      "Low": 0.5175,
+      "Medium": 0.3223,
+      "High": 0.6168
+    },
+    "pred_dist_pct_test": {
+      "Low": 41.6,
+      "Medium": 28.09,
+      "High": 30.31
+    },
+    "confusion_matrix_test": [
+      [
+        5435,
+        3384,
+        1010
+      ],
+      [
+        3906,
+        2580,
+        1979
+      ],
+      [
+        1835,
+        1581,
+        5154
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8564,
+        19,
+        1246
+      ],
+      [
+        6064,
+        13,
+        2388
+      ],
+      [
+        2858,
+        8,
+        5704
+      ]
+    ],
+    "n_iter_actual": null,
+    "epochs_run": null,
+    "ae_final_val_mse": null,
+    "overfit_gap_pct": -0.73
+  },
+  {
+    "model": "HistGradientBoosting",
+    "aug_key": "SMOTE_Jitter",
+    "augmentation": "SMOTE + Jitter (2x)",
+    "n_train": 185538,
+    "fit_sec": 213.82,
+    "train_acc": 0.4908,
+    "raw_train_acc_fit": 0.5331,
+    "val_acc": 0.4873,
+    "val_macro_f1": 0.4872,
+    "val_logloss": 0.9477,
+    "test_acc": 0.4874,
+    "test_precision_macro": 0.4924,
+    "test_recall_macro": 0.484,
+    "test_macro_f1": 0.4869,
+    "test_weighted_f1": 0.4888,
+    "test_logloss": 0.9476,
+    "raw_val_acc": 0.5319,
+    "raw_val_macro_f1": 0.4254,
+    "raw_test_acc": 0.5309,
+    "raw_test_macro_f1": 0.4245,
+    "macro_f1_multipliers": [
+      1.0,
+      1.225,
+      0.98
+    ],
+    "train_raw_cal_f1": 0.4897,
+    "per_class_recall_test": {
+      "Low": 0.5438,
+      "Medium": 0.3411,
+      "High": 0.5672
+    },
+    "per_class_f1_test": {
+      "Low": 0.515,
+      "Medium": 0.3426,
+      "High": 0.6031
+    },
+    "pred_dist_pct_test": {
+      "Low": 40.68,
+      "Medium": 31.22,
+      "High": 28.1
+    },
+    "confusion_matrix_test": [
+      [
+        5345,
+        3577,
+        907
+      ],
+      [
+        3797,
+        2887,
+        1781
+      ],
+      [
+        1785,
+        1924,
+        4861
+      ]
+    ],
+    "confusion_matrix_test_raw": [
+      [
+        8532,
+        63,
+        1234
+      ],
+      [
+        6039,
+        47,
+        2379
+      ],
+      [
+        2848,
+        38,
+        5684
+      ]
+    ],
+    "n_iter_actual": 73.0,
+    "epochs_run": null,
+    "ae_final_val_mse": null,
+    "overfit_gap_pct": 0.35
+  },
+  {
+    "model": "FNN (Keras)",
+    "aug_key": "SMOTE_Jitter",
+    "augmentation": "SMOTE + Jitter (2x)",
+    "n_train": 185538,
+    "fit_sec": 181.94,
+    "train_acc": 0.4822,
+    "raw_train_acc_fit": 0.5103,
+    "val_acc": 0.4901,
+    "val_macro_f1": 0.4892,
+    "val_logloss": 0.9494,
+    "test_acc": 0.4891,
+    "test_precision_macro": 0.4917,
+    "test_recall_macro": 0.4861,
+    "test_macro_f1": 0.4881,
+    "test_weighted_f1": 0.4899,
+    "test_logloss": 0.9486,
+    "raw_val_acc": 0.5325,
+    "raw_val_macro_f1": 0.4228,
+    "raw_test_acc": 0.5315,
+    "raw_test_macro_f1": 0.4218,
+    "macro_f1_multipliers": [
+      1.0,
+      1.175,
+      0.96
+    ],
+    "train_raw_cal_f1": 0.4877,
+    "per_class_recall_test": {
+      "Low": 0.5374,
+      "Medium": 0.3373,
+      "High": 0.5838
+    },
+    "per_class_f1_test": {
+      "Low": 0.5129,
+      "Medium": 0.3412,
+      "High": 0.6102
+    },
+    "pred_dist_pct_test": {
+      "Low": 40.08,
+      "Medium": 30.78,
+      "High": 29.14
+    },
+    "confusion_matrix_test": [
+      [
+        5282,
+        3594,
+        953
+      ],
+      [
+        3739,
+        2855,
+        1871
+      ],
+      [
+        1747,
+        1820,
+        5003
       ]
     ],
     "confusion_matrix_test_raw": [
       [
         8581,
-        0,
-        1248
+        2,
+        1246
       ],
       [
         6075,
-        0,
-        2390
+        7,
+        2383
       ],
       [
         2864,
-        0,
-        5706
-      ]
-    ],
-    "n_iter_actual": null,
-    "epochs_run": 21.0,
-    "ae_final_val_mse": 0.09427,
-    "overfit_gap_pct": 1.44
-  },
-  {
-    "model": "Random Forest",
-    "aug_key": "SMOTE_Jitter",
-    "augmentation": "SMOTE + Jitter (2x)",
-    "n_train": 185538,
-    "fit_sec": 55.27,
-    "train_acc": 0.5359,
-    "raw_train_acc_fit": 0.5201,
-    "val_acc": 0.4881,
-    "val_macro_f1": 0.4876,
-    "val_logloss": 0.9478,
-    "test_acc": 0.4882,
-    "test_precision_macro": 0.498,
-    "test_recall_macro": 0.484,
-    "test_macro_f1": 0.4883,
-    "test_weighted_f1": 0.4904,
-    "test_logloss": 0.9472,
-    "raw_val_acc": 0.5322,
-    "raw_val_macro_f1": 0.4223,
-    "raw_test_acc": 0.5316,
-    "raw_test_macro_f1": 0.4219,
-    "macro_f1_multipliers": [
-      1.0,
-      1.2,
-      0.94
-    ],
-    "train_raw_cal_f1": 0.5358,
-    "per_class_recall_test": {
-      "Low": 0.5608,
-      "Medium": 0.3444,
-      "High": 0.5469
-    },
-    "per_class_f1_test": {
-      "Low": 0.5212,
-      "Medium": 0.3442,
-      "High": 0.5995
-    },
-    "pred_dist_pct_test": {
-      "Low": 42.15,
-      "Medium": 31.54,
-      "High": 26.3
-    },
-    "confusion_matrix_test": [
-      [
-        5512,
-        3521,
-        796
-      ],
-      [
-        3967,
-        2915,
-        1583
-      ],
-      [
-        1845,
-        2038,
-        4687
-      ]
-    ],
-    "confusion_matrix_test_raw": [
-      [
-        8569,
-        13,
-        1247
-      ],
-      [
-        6069,
-        6,
-        2390
-      ],
-      [
-        2858,
-        6,
-        5706
-      ]
-    ],
-    "n_iter_actual": null,
-    "epochs_run": null,
-    "ae_final_val_mse": null,
-    "overfit_gap_pct": 4.78
-  },
-  {
-    "model": "HistGradientBoosting",
-    "aug_key": "SMOTE_Jitter",
-    "augmentation": "SMOTE + Jitter (2x)",
-    "n_train": 185538,
-    "fit_sec": 40.41,
-    "train_acc": 0.5381,
-    "raw_train_acc_fit": 0.5503,
-    "val_acc": 0.4933,
-    "val_macro_f1": 0.4933,
-    "val_logloss": 0.9484,
-    "test_acc": 0.4891,
-    "test_precision_macro": 0.4958,
-    "test_recall_macro": 0.4851,
-    "test_macro_f1": 0.4884,
-    "test_weighted_f1": 0.4905,
-    "test_logloss": 0.9484,
-    "raw_val_acc": 0.5297,
-    "raw_val_macro_f1": 0.4333,
-    "raw_test_acc": 0.5296,
-    "raw_test_macro_f1": 0.4321,
-    "macro_f1_multipliers": [
-      1.0,
-      1.25,
-      0.98
-    ],
-    "train_raw_cal_f1": 0.5373,
-    "per_class_recall_test": {
-      "Low": 0.5573,
-      "Medium": 0.3413,
-      "High": 0.5567
-    },
-    "per_class_f1_test": {
-      "Low": 0.5209,
-      "Medium": 0.3437,
-      "High": 0.6006
-    },
-    "pred_dist_pct_test": {
-      "Low": 41.7,
-      "Medium": 31.06,
-      "High": 27.24
-    },
-    "confusion_matrix_test": [
-      [
-        5478,
-        3482,
-        869
-      ],
-      [
-        3899,
-        2889,
-        1677
-      ],
-      [
-        1825,
-        1974,
-        4771
-      ]
-    ],
-    "confusion_matrix_test_raw": [
-      [
-        8415,
-        191,
-        1223
-      ],
-      [
-        5960,
-        169,
-        2336
-      ],
-      [
-        2794,
-        132,
-        5644
-      ]
-    ],
-    "n_iter_actual": 150.0,
-    "epochs_run": null,
-    "ae_final_val_mse": null,
-    "overfit_gap_pct": 4.48
-  },
-  {
-    "model": "FNN (Keras)",
-    "aug_key": "SMOTE_Jitter",
-    "augmentation": "SMOTE + Jitter (2x)",
-    "n_train": 185538,
-    "fit_sec": 92.28,
-    "train_acc": 0.5023,
-    "raw_train_acc_fit": 0.5103,
-    "val_acc": 0.494,
-    "val_macro_f1": 0.493,
-    "val_logloss": 0.9495,
-    "test_acc": 0.4855,
-    "test_precision_macro": 0.4916,
-    "test_recall_macro": 0.4818,
-    "test_macro_f1": 0.4849,
-    "test_weighted_f1": 0.4868,
-    "test_logloss": 0.949,
-    "raw_val_acc": 0.5328,
-    "raw_val_macro_f1": 0.425,
-    "raw_test_acc": 0.5313,
-    "raw_test_macro_f1": 0.4243,
-    "macro_f1_multipliers": [
-      1.0,
-      1.175,
-      0.88
-    ],
-    "train_raw_cal_f1": 0.501,
-    "per_class_recall_test": {
-      "Low": 0.5496,
-      "Medium": 0.3325,
-      "High": 0.5631
-    },
-    "per_class_f1_test": {
-      "Low": 0.5141,
-      "Medium": 0.3365,
-      "High": 0.6041
-    },
-    "pred_dist_pct_test": {
-      "Low": 41.65,
-      "Medium": 30.78,
-      "High": 27.58
-    },
-    "confusion_matrix_test": [
-      [
-        5402,
-        3558,
-        869
-      ],
-      [
-        3937,
-        2815,
-        1713
-      ],
-      [
-        1849,
-        1895,
-        4826
-      ]
-    ],
-    "confusion_matrix_test_raw": [
-      [
-        8525,
-        56,
-        1248
-      ],
-      [
-        6032,
-        43,
-        2390
-      ],
-      [
-        2851,
-        14,
-        5705
+        15,
+        5691
       ]
     ],
     "n_iter_actual": null,
     "epochs_run": 16.0,
     "ae_final_val_mse": null,
-    "overfit_gap_pct": 0.83
+    "overfit_gap_pct": -0.79
   },
   {
     "model": "FNN-TL (Transfer Learning)",
     "aug_key": "SMOTE_Jitter",
     "augmentation": "SMOTE + Jitter (2x)",
     "n_train": 185538,
-    "fit_sec": 177.87,
-    "train_acc": 0.5001,
-    "raw_train_acc_fit": 0.5099,
-    "val_acc": 0.4928,
-    "val_macro_f1": 0.4919,
-    "val_logloss": 0.9478,
-    "test_acc": 0.484,
-    "test_precision_macro": 0.4923,
-    "test_recall_macro": 0.4809,
-    "test_macro_f1": 0.485,
-    "test_weighted_f1": 0.4866,
-    "test_logloss": 0.9475,
+    "fit_sec": 392.57,
+    "train_acc": 0.4922,
+    "raw_train_acc_fit": 0.5103,
+    "val_acc": 0.5111,
+    "val_macro_f1": 0.4853,
+    "val_logloss": 0.9479,
+    "test_acc": 0.5041,
+    "test_precision_macro": 0.484,
+    "test_recall_macro": 0.4953,
+    "test_macro_f1": 0.4792,
+    "test_weighted_f1": 0.4839,
+    "test_logloss": 0.9474,
     "raw_val_acc": 0.5324,
     "raw_val_macro_f1": 0.422,
     "raw_test_acc": 0.5318,
     "raw_test_macro_f1": 0.4215,
     "macro_f1_multipliers": [
       1.0,
-      1.2,
-      0.96
+      1.175,
+      0.98
     ],
-    "train_raw_cal_f1": 0.4996,
+    "train_raw_cal_f1": 0.4891,
     "per_class_recall_test": {
-      "Low": 0.5359,
-      "Medium": 0.3474,
-      "High": 0.5594
+      "Low": 0.6576,
+      "Medium": 0.2,
+      "High": 0.6282
     },
     "per_class_f1_test": {
-      "Low": 0.5081,
-      "Medium": 0.3444,
-      "High": 0.6024
+      "Low": 0.5598,
+      "Medium": 0.2523,
+      "High": 0.6256
     },
     "pred_dist_pct_test": {
-      "Low": 40.59,
-      "Medium": 32.06,
-      "High": 27.35
+      "Low": 49.39,
+      "Medium": 18.44,
+      "High": 32.17
     },
     "confusion_matrix_test": [
       [
-        5267,
-        3711,
-        851
+        6464,
+        2248,
+        1117
       ],
       [
-        3822,
-        2941,
-        1702
+        4631,
+        1693,
+        2141
       ],
       [
-        1815,
-        1961,
-        4794
+        2172,
+        1014,
+        5384
       ]
     ],
     "confusion_matrix_test_raw": [
@@ -968,7 +968,7 @@
     ],
     "n_iter_actual": null,
     "epochs_run": 13.0,
-    "ae_final_val_mse": 0.04795,
-    "overfit_gap_pct": 0.73
+    "ae_final_val_mse": 0.04671,
+    "overfit_gap_pct": -1.89
   }
 ]
