@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # RailForecast v4 — Rainbow Line Dispatch Console
 
 Paket aplikasi **Streamlit v4** bertema *Ressha Sentai ToQger / Rainbow Line Dispatch Console* beserta konfigurasi proyek dan skrip diagnostik artefak lokal.
