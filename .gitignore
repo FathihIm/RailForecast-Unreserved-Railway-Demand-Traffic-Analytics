@@ -31,3 +31,6 @@ desktop.ini
 
 .pdm-python
 _v4_cache/
+
+pyproject.toml
+pdm.lock
