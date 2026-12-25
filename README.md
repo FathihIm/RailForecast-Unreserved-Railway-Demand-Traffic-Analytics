@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RailForecast v4 — Rainbow Line Dispatch Console
 
 Paket aplikasi **Streamlit v4** bertema *Ressha Sentai ToQger / Rainbow Line Dispatch Console* beserta konfigurasi proyek dan skrip diagnostik artefak lokal.
@@ -42,3 +43,7 @@ Paket aplikasi **Streamlit v4** bertema *Ressha Sentai ToQger / Rainbow Line Dis
 - Jika `train.py` baru selesai berjalan saat dashboard sudah terbuka, klik tombol **🔄 Muat Ulang Artefak** di sidebar.
 - Jika file model `.keras` menampilkan peringatan TensorFlow belum terinstal, model `.pkl` (RF/HGB) tetap bisa berjalan langsung sambil kamu menginstal `tensorflow`.
 - Jika `app.py` menampilkan peringatan bahwa sebagian fitur di `meta.json` tidak ditemukan atau dimensi fitur disesuaikan, jalankan `python check_artifacts.py` dan cocokkan daftar kunci `meta.json` dengan helper `build_feature_dataframe()` di `app.py`.
+=======
+# RailForecast-Unreserved-Railway-Demand-Traffic-Analytics
+RailForecast: Unreserved Railway Demand &amp; Traffic Analytics
+>>>>>>> 7f356990ad41940eafbfa5b9d429bddadc538eaf
