@@ -586,6 +586,7 @@ RailForecast-Unreserved-Railway-Demand-Traffic-Analytics/
 │   └── tl_histories.json                # Per-epoch training history for FNN-TL models
 │
 ├── .gitignore                           # Excludes raw datasets and local environment files
+├── LICENSE                              # Apache License 2.0
 ├── README.md                            # Project documentation
 ├── STATUS_V4_WIP.txt                    # RailForecast v4 progress notes
 ├── app.py                               # ToQger-themed Streamlit analytics dashboard
