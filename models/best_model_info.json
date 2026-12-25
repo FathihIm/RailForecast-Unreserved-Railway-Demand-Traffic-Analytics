@@ -1,0 +1,63 @@
+{
+  "selection_criterion": "Validation Macro F1-Score tertinggi (Kalibrasi Train-Only, tie-breaker: Validation Log Loss terendah)",
+  "best_model": "HistGradientBoosting",
+  "best_aug_key": "SMOTE_Jitter",
+  "best_augmentation": "SMOTE + Jitter (2x)",
+  "best_model_file": "hgb_SMOTE_Jitter.pkl",
+  "macro_f1_multipliers": [
+    1.0,
+    1.25,
+    0.98
+  ],
+  "val_acc": 0.4933,
+  "val_macro_f1": 0.4933,
+  "val_logloss": 0.9484,
+  "raw_val_acc": 0.5297,
+  "raw_val_macro_f1": 0.4333,
+  "test_acc": 0.4891,
+  "test_macro_f1": 0.4884,
+  "test_logloss": 0.9484,
+  "raw_test_acc": 0.5296,
+  "raw_test_macro_f1": 0.4321,
+  "overfit_gap_pct": 4.48,
+  "test_standard_error_pct": 0.29,
+  "test_95ci_random_pct": [
+    32.77,
+    33.9
+  ],
+  "best_per_model_aug": {
+    "FNN-TL (Transfer Learning)": "SMOTE_Jitter",
+    "FNN (Keras)": "SMOTE_Jitter",
+    "HistGradientBoosting": "SMOTE_Jitter",
+    "Random Forest": "SMOTE"
+  },
+  "active_model_files": {
+    "FNN-TL (Transfer Learning)": "fnn_tl_SMOTE_Jitter.keras",
+    "FNN (Keras)": "fnn_SMOTE_Jitter.keras",
+    "HistGradientBoosting": "hgb_SMOTE_Jitter.pkl",
+    "Random Forest": "rf_SMOTE.pkl"
+  },
+  "per_model_multipliers": {
+    "FNN-TL (Transfer Learning)": [
+      1.0,
+      1.2,
+      0.96
+    ],
+    "FNN (Keras)": [
+      1.0,
+      1.175,
+      0.88
+    ],
+    "HistGradientBoosting": [
+      1.0,
+      1.25,
+      0.98
+    ],
+    "Random Forest": [
+      1.0,
+      1.2,
+      0.94
+    ]
+  },
+  "v3_baseline_val_macro_f1": 0.3419
+}

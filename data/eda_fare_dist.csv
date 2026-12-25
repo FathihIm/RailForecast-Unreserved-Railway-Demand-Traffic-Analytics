@@ -1,0 +1,13 @@
+Ticket_Type,Passengers,Total_Fare,bookings
+Monthly Pass,1,0,59725
+Monthly Pass,2,0,60014
+Monthly Pass,3,0,59710
+Monthly Pass,4,0,60035
+Return,1,30,60094
+Return,2,60,59822
+Return,3,90,60098
+Return,4,120,59811
+Single,1,15,60041
+Single,2,30,59989
+Single,3,45,59309
+Single,4,60,60013

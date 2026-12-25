@@ -1,0 +1,31 @@
+Ticket_Type,Booking_Mode,Payment_Type,bookings,passengers,revenue
+Monthly Pass,Paper,Cash,23803,59701,0
+Monthly Pass,Paper,Credit Card,24058,60198,0
+Monthly Pass,Paper,Debit Card,24142,60368,0
+Monthly Pass,Paper,UPI,23746,59334,0
+Monthly Pass,Paper,Wallet,23776,59596,0
+Monthly Pass,Paperless,Cash,23988,60056,0
+Monthly Pass,Paperless,Credit Card,23909,59719,0
+Monthly Pass,Paperless,Debit Card,23864,59576,0
+Monthly Pass,Paperless,UPI,24081,60242,0
+Monthly Pass,Paperless,Wallet,24117,60233,0
+Return,Paper,Cash,24207,60429,1812870
+Return,Paper,Credit Card,24025,59754,1792620
+Return,Paper,Debit Card,23885,59490,1784700
+Return,Paper,UPI,24078,60358,1810740
+Return,Paper,Wallet,24040,59971,1799130
+Return,Paperless,Cash,23988,59961,1798830
+Return,Paperless,Credit Card,23825,59592,1787760
+Return,Paperless,Debit Card,23927,59989,1799670
+Return,Paperless,UPI,23895,59600,1788000
+Return,Paperless,Wallet,23955,60132,1803960
+Single,Paper,Cash,24011,59701,895515
+Single,Paper,Credit Card,23906,59955,899325
+Single,Paper,Debit Card,23542,58501,877515
+Single,Paper,UPI,23872,59644,894660
+Single,Paper,Wallet,23923,60111,901665
+Single,Paperless,Cash,23991,59860,897900
+Single,Paperless,Credit Card,23826,59352,890280
+Single,Paperless,Debit Card,23936,59855,897825
+Single,Paperless,UPI,24371,61121,916815
+Single,Paperless,Wallet,23974,59898,898470

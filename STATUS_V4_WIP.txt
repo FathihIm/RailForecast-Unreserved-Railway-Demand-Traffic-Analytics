@@ -1,0 +1,23 @@
+RailForecast v4 — Status Paket (WIP)
+===================================
+
+File yang sudah v4:
+- train.py (pipeline v4: 13 kolom fitur + Booking_ID, 71 fitur, Denoising AE Transfer Learning, kalibrasi Macro F1)
+- pyproject.toml & requirements.txt (v4)
+- models/meta.json (schema_version: 4, 6h block, global target, 71 fitur)
+- data/*.csv (8 file CSV EDA & agregasi lengkap v4)
+- _v4_cache/helpers.py & _v4_cache/res_rf_Baseline.json (metrik hasil Model #1: Random Forest | Baseline)
+
+File yang masih v3 (belum di-upgrade ke v4):
+- app.py (masih schema v3 / belum menyertakan 15 kolom route_profiles, eda_booking_mode.csv, eda_fare_dist.csv, macro_f1_multipliers, dan FNN-TL)
+- README.md (dokumentasi v3)
+
+File yang belum ada di ZIP (harus di-generate lewat training lokal):
+- models/scaler.pkl
+- 12 model terlatih (rf_*.pkl, hgb_*.pkl, fnn_*.keras, fnn_tl_*.keras) + 3 encoder_*.keras
+- models/model_results.json, best_model_info.json, fnn_histories.json, tl_histories.json
+- assets/*.png (5 grafik evaluasi)
+- Uts_Data.csv (dikecualikan lewat .gitignore — taruh manual di folder railforecast/ saat menjalankan train.py)
+
+Cara menjalankan training lokal:
+  python train.py --input Uts_Data.csv
